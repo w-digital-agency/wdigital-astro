@@ -4,9 +4,13 @@ export default {
   theme: {
     extend: {
       colors: {
-        primary: '#0f172a',
-        secondary: '#3b82f6',
-        accent: '#06b6d4',
+        primary: '#0F0F0F',
+        secondary: '#B48C28',
+        accent: '#D4AF37',
+        gold: '#B48C28',
+        cream: '#F7F1E6',
+        muted: '#5A5A5A',
+        line: '#E8E0D2',
         gray: {
           50: '#f8fafc',
           100: '#f1f5f9',
@@ -21,7 +25,7 @@ export default {
         }
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
+        sans: ['Noto Sans TC', 'system-ui', 'sans-serif'],
       },
       fontSize: {
         'xs': ['0.75rem', { lineHeight: '1rem' }],

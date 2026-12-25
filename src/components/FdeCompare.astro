@@ -1,0 +1,33 @@
+---
+import { site } from '../data/site';
+
+const { fde } = site.home;
+---
+
+<section id="fde" class="py-24 bg-cream">
+  <div class="container mx-auto px-6">
+    <div class="text-center mb-16 max-w-3xl mx-auto">
+      <div class="inline-flex items-center px-4 py-2 bg-gold text-white rounded-full text-sm font-medium mb-6">
+        {fde.eyebrow}
+      </div>
+      <h2 class="text-4xl md:text-5xl font-bold text-primary mb-6">{fde.title}</h2>
+      <p class="text-xl text-muted">{fde.subtitle}</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+      {fde.columns.map((column, index) => (
+        <div class={`p-8 rounded-[28px] border ${index === 1 ? 'bg-primary text-white border-primary' : 'bg-white border-line'}`}>
+          <h3 class="text-2xl font-bold mb-6">{column.title}</h3>
+          <ul class="space-y-4">
+            {column.points.map((point) => (
+              <li class="flex items-start">
+                <span class={`mt-2 mr-3 w-2 h-2 rounded-full ${index === 1 ? 'bg-gold' : 'bg-primary'}`}></span>
+                <span class={index === 1 ? 'text-white/85' : 'text-muted'}>{point}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

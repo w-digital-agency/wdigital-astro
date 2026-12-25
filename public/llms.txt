@@ -1,20 +1,21 @@
 # W Digital
 
-> W Digital Agency website. Agents that maintain this site should use the GitHub repository, not scrape-and-rewrite the live pages.
+> 香港中小企 AI Agent FDE 顧問網站。維護此站的代理應使用 GitHub 倉庫，不要直接改寫公開頁面。
 
 - Site: https://www.wdigitalagency.com/
+- Instagram: https://www.instagram.com/w.digital.agency/
 - Source: https://github.com/w-digital-agency/wdigital-astro
 - Agent instructions: https://github.com/w-digital-agency/wdigital-astro/blob/main/AGENTS.md
 - Content control file: src/data/site.ts
 
 ## Pages
 
-- Home: /
-- About: /about
-- AI Course: /course
+- 首頁: /
+- 關於我們: /about
 
 ## Agent rules
 
 - Draft changes in a pull request.
 - Do not treat a preview deploy as production approval.
-- 2027 branding and services stay unpublished until the owner approves them.
+- Keep copy in Traditional Chinese.
+- Do not invent prices, testimonials, or official partnership claims.

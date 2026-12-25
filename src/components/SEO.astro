@@ -38,7 +38,7 @@ const canonicalUrl = url.replace(/\/$/, ''); // Remove trailing slash
 <meta name="keywords" content={keywords} />
 <meta name="author" content={author} />
 <meta name="robots" content="index, follow" />
-<meta name="language" content="en" />
+<meta name="language" content="zh-HK" />
 <meta name="generator" content={Astro.generator} />
 
 <!-- Canonical URL -->
@@ -52,6 +52,7 @@ const canonicalUrl = url.replace(/\/$/, ''); // Remove trailing slash
 <meta property="og:image" content={image} />
 <meta property="og:site_name" content={siteName} />
 <meta property="og:locale" content={site.brand.ogLocale} />
+<meta property="og:locale:alternate" content="zh_HK" />
 {image && (
   <>
     <meta property="og:image:width" content="1200" />
@@ -106,7 +107,8 @@ const canonicalUrl = url.replace(/\/$/, ''); // Remove trailing slash
   },
   "sameAs": [
     site.social.linkedin,
-    site.social.facebook
+    site.social.facebook,
+    site.social.instagram
   ],
   "areaServed": {
     "@type": "Place",

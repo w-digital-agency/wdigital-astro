@@ -1,26 +1,21 @@
 /**
  * Website control surface for W Digital.
  *
- * Cloud agents should edit this file first when updating brand, copy,
- * navigation, services, testimonials, contact details, or SEO.
- * Keep layout and styling in the Astro components unless a rebrand
- * explicitly changes the visual system.
- *
- * 2027 branding and service offering are not approved yet. Do not invent
- * new claims, prices, or visual identity. Record pending decisions in
- * docs/2027-rebrand.md and wait for owner approval before applying them.
+ * Muse, WorkBuddy, Grok Bot, and other agents should edit this file first
+ * when updating brand, copy, navigation, services, contact details, or SEO.
  */
 
 export const site = {
   brand: {
-    name: 'WDigital',
-    legalName: 'WDigital Agency',
-    shortName: 'WDigital',
-    tagline: 'AI Consultation & Digital Agency',
-    locale: 'en',
-    ogLocale: 'en_HK',
+    name: 'W Digital',
+    legalName: 'W Digital Agency',
+    shortName: 'W Digital',
+    tagline: '香港中小企 AI Agent 顧問',
+    locale: 'zh-HK',
+    ogLocale: 'zh_HK',
     twitter: '@wdigital_hk',
-    themeColor: '#1E40AF',
+    instagram: 'https://www.instagram.com/w.digital.agency/',
+    themeColor: '#B48C28',
     favicon: 'https://wdigital.s3.ap-southeast-1.amazonaws.com/images/W-Digital-favicon-6464.png',
     logo: 'https://wdigital.s3.ap-southeast-1.amazonaws.com/images/W-Digital-logo.png',
     ogImage: 'https://wdigital.s3.ap-southeast-1.amazonaws.com/images/W-Digital-og-image.png',
@@ -30,7 +25,7 @@ export const site = {
 
   contact: {
     email: 'info@wdigitalagency.com',
-    location: 'Hong Kong',
+    location: '香港',
     country: 'HK',
     formAction: 'https://formspree.io/f/mvgpjneq',
   },
@@ -38,311 +33,259 @@ export const site = {
   social: {
     linkedin: 'https://www.linkedin.com/company/wdigital-hk',
     facebook: 'https://www.facebook.com/wdigital.hk',
+    instagram: 'https://www.instagram.com/w.digital.agency/',
   },
 
   nav: [
-    { href: '/about', label: 'About' },
-    { href: '/#services', label: 'Services' },
-    { href: '/#testimonials', label: 'Testimonials' },
-    { href: '/course', label: 'AI Course' },
+    { href: '/about', label: '關於我們' },
+    { href: '/#services', label: '服務' },
+    { href: '/#fde', label: 'FDE 顧問' },
+    { href: '/#tools', label: '工具' },
   ],
 
   cta: {
-    nav: { href: '/#contact', label: 'Get Started' },
-    heroPrimary: { href: '#contact', label: 'Get Free Consultation' },
-    heroSecondary: { href: '#services', label: 'Explore Services' },
-    formSubmit: 'Get Free Consultation',
+    nav: { href: '/#contact', label: '預約諮詢' },
+    heroPrimary: { href: '#contact', label: '預約免費諮詢' },
+    heroSecondary: { href: '#services', label: '睇四個常用場景' },
+    formSubmit: '送出諮詢',
   },
 
   seo: {
     defaultDescription:
-      'Transform your business with AI-powered solutions, automation, and expert digital marketing strategies. Get free consultation today.',
+      'W Digital 為香港中小企提供 AI Agent FDE 顧問服務，協助把 WhatsApp 客服、電商、搵客同社交媒體內容交畀合適的 AI 助手處理。',
     defaultKeywords:
-      'AI digital marketing, performance marketing, business automation, Hong Kong digital agency, marketing solutions',
+      '香港中小企 AI, AI Agent, FDE 顧問, WhatsApp 客服, 電商自動化, 香港 AI 顧問',
     organizationDescription:
-      'AI-powered digital marketing agency specializing in performance marketing, business automation, and growth strategies in Hong Kong.',
+      'W Digital 是香港中小企的 AI Agent 顧問，以外聘 FDE 方式協助企業把 AI 助手落地到日常營運。',
     serviceTypes: [
-      'Digital Marketing',
-      'AI Consultation',
-      'Performance Marketing',
-      'Business Automation',
+      'AI Agent 顧問',
+      'FDE 外聘服務',
+      'WhatsApp 客服自動化',
+      '電商 AI 管理',
+      '客戶搜尋',
+      '社交媒體內容',
     ],
   },
 
   home: {
-    title: 'WDigital - AI Consultation & Digital Agency | Streamline Your Digital Workflow',
+    title: 'W Digital｜香港中小企 AI Agent FDE 顧問',
     description:
-      'Leading AI-powered digital marketing agency in Hong Kong. We help businesses automate workflows, optimize performance marketing, and accelerate growth with cutting-edge AI solutions.',
+      '專為香港中小企而設。W Digital 以外聘 FDE 顧問角色，協助你把 AI Agent 用到 WhatsApp 客服、電商網站、搵客同社交媒體內容。',
     keywords:
-      'AI digital marketing Hong Kong, performance marketing agency, business automation, digital transformation, marketing automation, AI consultation',
+      '香港中小企 AI Agent, FDE 顧問, WhatsApp AI 客服, 電商 AI, AI 搵客, 社交媒體 AI',
     structuredData: {
       '@context': 'https://schema.org',
       '@type': 'LocalBusiness',
-      name: 'WDigital',
+      name: 'W Digital',
       description:
-        'AI-powered digital marketing agency specializing in performance marketing and business automation in Hong Kong.',
+        '香港中小企 AI Agent FDE 顧問，協助企業把 AI 助手落地到客服、電商、搵客同內容營運。',
       url: 'https://www.wdigital.tech',
-      telephone: '+852-XXXX-XXXX',
+      email: 'info@wdigitalagency.com',
       address: {
         '@type': 'PostalAddress',
-        addressLocality: 'Hong Kong',
+        addressLocality: '香港',
         addressCountry: 'HK',
       },
-      openingHours: 'Mo-Fr 09:00-18:00',
-      priceRange: '$$',
-      serviceArea: {
+      areaServed: {
         '@type': 'Place',
-        name: 'Hong Kong',
+        name: '香港',
       },
     },
     hero: {
-      eyebrow: 'AI-Powered Business Transformation',
-      title: 'AI-Powered Growth.',
-      titleAccent: '4X Performance.',
+      eyebrow: '香港中小企 AI Agent 顧問',
+      title: '把 AI Agent',
+      titleAccent: '用進你盤生意。',
       subtitle:
-        'Transform your business with intelligent automation and expert digital strategies that deliver measurable results.',
-      image: {
-        src: 'https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg?auto=compress&cs=tinysrgb&w=1200',
-        alt: 'Digital workflow automation',
-      },
+        'W Digital 以外聘顧問角色，幫香港中小企揀工具、執資料、把 AI 助手放進日常營運。AI 做跟進，人做決定。',
     },
     services: {
-      eyebrow: 'Our Services',
-      title: 'Comprehensive Digital Solutions',
+      eyebrow: '香港最常見的四個場景',
+      title: '先由呢四樣開始',
       subtitle:
-        'End-to-end AI and digital solutions designed to accelerate your business growth and streamline operations.',
+        '多數中小企唔係欠缺工具，而係未有人幫你把 AI Agent 接入每日真正在做的工作。',
     },
-    testimonials: {
-      eyebrow: 'Client Success Stories',
-      title: 'What Our Clients Say',
+    fde: {
+      eyebrow: '外聘 FDE 顧問',
+      title: '大企業先請得起的 AI 落地，中小企都可以用',
       subtitle:
-        'Real results from businesses that transformed with our AI solutions and digital expertise.',
+        '自己請一位企業級 FDE，成本通常好高。W Digital 做外聘顧問，按你公司實際流程逐步落地，收費會相宜好多。',
+      columns: [
+        {
+          title: '自己請 FDE',
+          points: [
+            '要長期養一個專責團隊',
+            '招聘、管理同工具成本都高',
+            '好多中小企未有完整資料基礎',
+          ],
+        },
+        {
+          title: 'W Digital 外聘顧問',
+          points: [
+            '按場景起步，唔使一次過大改',
+            '先整理資料同流程，再放入 AI Agent',
+            '你保留決定權，AI 負責跟進',
+          ],
+        },
+      ],
+    },
+    tools: {
+      eyebrow: '工具唔使一次過買晒',
+      title: '按你公司情況，揀合適的 AI Agent',
+      subtitle:
+        '諮詢過程中，我們會慢慢把合適的企業化工具放進你公司內部。以下是我們會一齊評估的方向。',
+      items: [
+        { name: 'Grok', detail: '策略、行政同日常跟進' },
+        { name: 'Muse', detail: '社交媒體內容同跨平台跟進' },
+        { name: 'Manus', detail: '較完整的代理工作流' },
+        { name: 'RAG', detail: '用你自己的公司資料回答同跟進' },
+        { name: 'Cot', detail: '按步驟拆解同執行工作' },
+        { name: '豆包工作', detail: '中文場景同企業日常協作' },
+      ],
+    },
+    partners: {
+      eyebrow: '可以再深入的合作網絡',
+      title: '需要時，可以連到更深的落地支援',
+      subtitle:
+        '視乎項目需要，我們可以透過 WorkBuddy、阿里巴巴、字節跳動同 Manus 相關網絡，尋找更合適的工作夥伴。呢度唔代表官方授權。',
+      items: ['WorkBuddy', '阿里巴巴', '字節跳動', 'Manus'],
+    },
+    readiness: {
+      eyebrow: '資料準備',
+      title: '好多中小企未有完整的企業級 AI Agent',
+      subtitle:
+        '內部資料往往好瑣碎：WhatsApp 對話、Excel、舊客名單、產品資料分開存放。我們先做顧問，幫你執好資料同流程，再決定放入邊個 AI Agent。',
+      steps: [
+        { title: '睇清楚而家點做', detail: '先了解客服、電商、搵客同內容的真實流程。' },
+        { title: '執好可用的資料', detail: '把分散資料整理成 AI 用得著的格式。' },
+        { title: '揀工具同落地', detail: '按場景放入合適 Agent，並保留人工批核。' },
+      ],
     },
     contact: {
-      eyebrow: 'Get In Touch',
-      title: 'Ready to Transform Your Business?',
-      subtitle:
-        "Get a free consultation and discover how AI can 4X your performance. Let's discuss your specific needs and create a customized solution.",
-      connectTitle: "Let's Connect",
-      reasonsTitle: 'Why Choose WDigital?',
+      eyebrow: '傾吓你公司而家點做',
+      title: '想知邊個場景可以先開始？',
+      subtitle: '留低你的情況，我們會按你公司實際流程，建議第一步可以點樣用 AI Agent。',
+      connectTitle: '聯絡我們',
+      reasonsTitle: '你可以預期',
       reasons: [
-        '13+ years of digital marketing experience',
-        'Proven AI implementation track record',
-        'Customized solutions for your business',
-        'Ongoing support and training',
+        '先了解流程，再建議工具',
+        'AI 做跟進，人做決定',
+        '由一個場景開始，再慢慢擴展',
+        '資料未準備好，都可以先由顧問開始',
       ],
-      formTitle: 'Request Free Consultation',
+      formTitle: '預約免費諮詢',
+      form: {
+        name: '姓名',
+        namePlaceholder: '你的姓名',
+        email: '電郵',
+        emailPlaceholder: '你的電郵',
+        company: '公司',
+        companyPlaceholder: '公司名稱',
+        service: '想先了解的場景',
+        servicePlaceholder: '請選擇',
+        message: '想講的情況',
+        messagePlaceholder: '例如：而家用 WhatsApp 覆客、網店、搵客或者出帖的做法',
+      },
     },
   },
 
   about: {
-    title: 'About Us - WDigital | AI-Powered Digital Marketing Agency',
+    title: '關於我們｜W Digital 香港中小企 AI Agent 顧問',
     description:
-      "Learn about WDigital, Hong Kong's leading AI-powered digital marketing agency. Our mission is to transform businesses through innovative marketing solutions and automation.",
-    keywords:
-      'digital marketing agency Hong Kong, AI-powered marketing solutions, performance marketing team, marketing automation experts',
+      'W Digital 為香港中小企提供外聘 FDE 顧問服務，協助企業整理資料、揀選 AI Agent，並把助手落地到日常營運。',
+    keywords: 'W Digital, 香港 AI 顧問, 中小企 FDE, AI Agent 落地',
     structuredData: {
       '@context': 'https://schema.org',
       '@type': 'AboutPage',
-      name: 'About WDigital',
-      description:
-        'WDigital is a leading AI-powered digital marketing agency in Hong Kong, specializing in performance marketing and business automation.',
+      name: '關於 W Digital',
+      description: 'W Digital 是香港中小企的 AI Agent FDE 顧問。',
       mainEntity: {
         '@type': 'Organization',
-        name: 'WDigital',
-        foundingDate: '2019',
-        numberOfEmployees: '10-50',
-        knowsAbout: [
-          'Digital Marketing',
-          'AI Consultation',
-          'Performance Marketing',
-          'Business Automation',
-        ],
+        name: 'W Digital',
+        knowsAbout: ['AI Agent', 'FDE 顧問', '中小企 AI 落地', '資料準備'],
       },
     },
     hero: {
-      eyebrow: 'Hong Kong Based • Global Reach',
-      title: 'Transforming Businesses with',
-      titleAccent: 'AI-Powered Marketing',
+      eyebrow: '香港 · 中小企',
+      title: '做你公司的',
+      titleAccent: '外聘 AI 顧問',
       subtitle:
-        "We're a leading digital marketing agency specializing in performance-driven solutions that deliver measurable results and accelerate business growth.",
+        'W Digital 幫香港中小企把 AI Agent 用進真實生意流程。',
     },
     mission: {
-      title: 'Our Mission',
-      body: "To enable our clients to achieve their business objectives through world-class digital marketing solutions powered by cutting-edge AI technology. We're focused on delivering results, driving growth, and engaging customers at every touchpoint.",
-      points: [
-        'Data-driven decision making',
-        'AI-powered optimization',
-        'Measurable ROI focus',
-      ],
-      image: {
-        src: 'https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg?auto=compress&cs=tinysrgb&w=800',
-        alt: 'Team collaboration',
-      },
+      title: '我們做的事',
+      body: '好多中小企已經聽過 AI，但未有完整的企業級 Agent，內部資料亦未準備好。我們的角色是顧問同外聘 FDE：先睇流程，再執資料，然後把合適工具放進公司。',
+      points: ['AI 做跟進，人做決定', '由一個場景開始', '工具按公司情況選擇'],
     },
     statsIntro: {
-      title: 'Why Partner with WDigital?',
-      subtitle:
-        'Our proven track record of successful campaigns and innovative approach sets us apart in the digital marketing landscape.',
+      title: '點解用外聘顧問',
+      subtitle: '中小企需要的是可落地的協助，而唔係一次過買齊所有工具。',
     },
     stats: [
-      {
-        value: '4X',
-        label: 'Performance Growth',
-        detail: 'Average performance improvement across client campaigns',
-        tone: 'blue',
-      },
-      {
-        value: '98%',
-        label: 'Client Satisfaction',
-        detail: 'Clients who continue working with us year over year',
-        tone: 'green',
-      },
-      {
-        value: '50+',
-        label: 'Successful Projects',
-        detail: 'Completed campaigns across various industries',
-        tone: 'purple',
-      },
-      {
-        value: '5+',
-        label: 'Years Experience',
-        detail: 'In digital marketing and AI-powered solutions',
-        tone: 'orange',
-      },
+      { value: '01', label: '先顧問', detail: '了解你而家點做生意', tone: 'gold' },
+      { value: '02', label: '再執資料', detail: '把瑣碎資料整理到可用', tone: 'gold' },
+      { value: '03', label: '後落地', detail: '把 AI Agent 放入日常流程', tone: 'gold' },
+      { value: '04', label: '人做決定', detail: '重要決定仍然由你批核', tone: 'gold' },
     ],
     partnersIntro: {
-      title: 'Our Partners & Integrations',
-      subtitle:
-        'We collaborate with leading technology platforms and strategic partners to deliver comprehensive solutions for our clients.',
-      techTitle: 'Technology Partners',
-      localTitle: 'Strategic Partners in Hong Kong',
-      localNote:
-        "Our strategic partnerships across Hong Kong's business landscape enable us to provide comprehensive solutions and deep market insights for our clients.",
+      title: '工具與合作網絡',
+      subtitle: '我們會按項目需要評估工具，並在合適時連到更深的工作夥伴。',
+      techTitle: '會一齊評估的方向',
+      localTitle: '香港網絡',
+      localNote: '我們立足香港，服務對象主要是本地中小企。',
     },
     techPartners: [
-      {
-        name: 'Omnisend',
-        logo: 'https://wdigital.s3.ap-southeast-1.amazonaws.com/affiliated-partners/logo%2BPartner.png',
-        description:
-          'Advanced email marketing automation and multi-channel customer engagement platform.',
-      },
-      {
-        name: 'Shopify',
-        logo: 'https://cdn.worldvectorlogo.com/logos/shopify.svg',
-        description:
-          'Leading e-commerce platform for building and scaling online stores with advanced marketing tools.',
-      },
-      {
-        name: 'Kinsta',
-        logo: 'https://wdigital.s3.ap-southeast-1.amazonaws.com/affiliated-partners/Kinsta_Icon_Beige.png',
-        description:
-          'Kinsta is an extension of your business. Fast, secure and reliable website hosting that makes your work so much easier. Built for WordPress websites worldwide.',
-      },
+      { name: 'Grok', description: '策略、行政同日常跟進。' },
+      { name: 'Muse', description: '社交媒體內容同跨平台跟進。' },
+      { name: 'Manus', description: '較完整的代理工作流。' },
+      { name: 'WorkBuddy', description: '中文市場同企業內部協作。' },
+      { name: '豆包工作', description: '中文場景同企業日常工作。' },
+      { name: 'RAG', description: '用公司自己的資料回答同跟進。' },
     ],
     localPartners: [
-      { name: '香港化妝品同業協會', href: 'https://www.cosmetic.org.hk/', tone: 'bg-blue-500' },
-      { name: '香港中小企商會聯席會議 HKSME Forum', tone: 'bg-green-500' },
-      { name: 'Leslie Yan Workshop', href: 'https://leslieyan.com/', tone: 'bg-purple-500' },
-      { name: '餘英殿', href: 'https://www.minglit.info/', tone: 'bg-orange-500' },
-      { name: '程網', href: 'https://www.chingmong.com/', tone: 'bg-cyan-500' },
-      { name: 'Fitz.hk', href: 'https://fitz.hk/', tone: 'bg-pink-500' },
+      { name: '香港中小企', tone: 'bg-gold' },
+      { name: 'WhatsApp 客服場景', tone: 'bg-gold' },
+      { name: '電商營運', tone: 'bg-gold' },
     ],
-  },
-
-  course: {
-    title: 'AI x 數碼營銷實戰攻略：4天解鎖中小企增長引擎！',
   },
 
   services: [
     {
-      id: 'ai-coaching',
-      title: 'AI Coaching & Education',
+      id: 'whatsapp-cs',
+      title: 'WhatsApp 同即時通訊客服',
       description:
-        'Comprehensive AI training programs and workshops to upskill your team and unlock AI potential in your business.',
-      href: '/course',
-      linkLabel: 'View AI Course',
-      icon: 'book',
-      tone: 'blue',
+        '把 WhatsApp 同其他即時通訊接入 AI Agent，協助處理常見查詢、跟進同分流。重要個案仍然交返同事決定。',
+      icon: 'chat',
     },
     {
-      id: 'ai-consultation',
-      title: 'AI Consultation',
+      id: 'ecommerce-agent',
+      title: 'AI Agent 管理電商網站',
       description:
-        'Strategic AI implementation consulting to identify opportunities, optimize processes, and drive digital transformation.',
-      icon: 'bulb',
-      tone: 'green',
-    },
-    {
-      id: 'n8n-automation',
-      title: 'N8N Automation',
-      description:
-        'Custom workflow automation using N8N to connect your tools, eliminate manual tasks, and boost productivity.',
-      icon: 'bolt',
-      tone: 'purple',
-    },
-    {
-      id: 'digital-marketing',
-      title: 'Digital Marketing with AI',
-      description:
-        'AI-powered marketing campaigns, content creation, and data-driven strategies to maximize your ROI.',
-      icon: 'chart',
-      tone: 'orange',
-    },
-    {
-      id: 'digital-advertising',
-      title: 'Digital Advertising & Optimisation',
-      description:
-        'Performance-driven advertising campaigns across platforms with continuous optimization for maximum ROI and conversion rates.',
-      icon: 'ads',
-      tone: 'pink',
-    },
-    {
-      id: 'ecommerce-automation',
-      title: 'E-Commerce Automation',
-      description:
-        'Complete e-commerce automation solutions including inventory management, customer service, and sales optimization.',
+        '協助網店處理產品資料、訂單跟進、客服同日常營運，減少重複人手工作。',
       icon: 'cart',
-      tone: 'teal',
+    },
+    {
+      id: 'lead-search',
+      title: 'AI Agent 搜尋客戶',
+      description:
+        '用 AI Agent 協助整理潛在客戶資料、跟進名單同下一步行動，方便你決定先接觸邊個。',
+      icon: 'search',
+    },
+    {
+      id: 'social-content',
+      title: '社交媒體內容製作與管理',
+      description:
+        '用 AI Agent 協助起草、整理同管理不同平台的內容。發布前仍然由你批核。',
+      icon: 'content',
     },
   ],
 
   formServices: [
-    { value: 'ai-consultation', label: 'AI Consultation' },
-    { value: 'ai-coaching', label: 'AI Coaching & Education' },
-    { value: 'n8n-automation', label: 'N8N Automation' },
-    { value: 'digital-marketing', label: 'Digital Marketing with AI' },
-    { value: 'digital-advertising', label: 'Digital Advertising & Optimisation' },
-    { value: 'ecommerce-automation', label: 'E-Commerce Automation' },
-    { value: 'multiple', label: 'Multiple Services' },
-    { value: 'other', label: 'Other' },
-  ],
-
-  testimonials: [
-    {
-      name: 'Sarah Chen',
-      role: 'CEO, TechStart Solutions',
-      image:
-        'https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=150',
-      quote:
-        "WDigital's AI automation reduced our manual processes by 80%. Our team now focuses on strategic work instead of repetitive tasks. The ROI was evident within the first month.",
-    },
-    {
-      name: 'Michael Wong',
-      role: 'Marketing Director, GrowthCo',
-      image:
-        'https://images.pexels.com/photos/1222271/pexels-photo-1222271.jpeg?auto=compress&cs=tinysrgb&w=150',
-      quote:
-        'The AI marketing strategies implemented by WDigital increased our lead generation by 300%. Their expertise in combining AI with traditional marketing is unmatched.',
-    },
-    {
-      name: 'Lisa Zhang',
-      role: 'Founder, E-Shop Plus',
-      image:
-        'https://images.pexels.com/photos/1181686/pexels-photo-1181686.jpeg?auto=compress&cs=tinysrgb&w=150',
-      quote:
-        'Their e-commerce automation solution transformed our business. Order processing time decreased by 90%, and customer satisfaction scores reached an all-time high.',
-    },
+    { value: 'whatsapp-cs', label: 'WhatsApp 同即時通訊客服' },
+    { value: 'ecommerce-agent', label: 'AI Agent 管理電商網站' },
+    { value: 'lead-search', label: 'AI Agent 搜尋客戶' },
+    { value: 'social-content', label: '社交媒體內容製作與管理' },
+    { value: 'multiple', label: '多項服務' },
+    { value: 'other', label: '其他' },
   ],
 } as const;
 

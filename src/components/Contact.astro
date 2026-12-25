@@ -18,7 +18,7 @@ const { contact } = site.home;
         <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">
           {contact.title}
         </h2>
-        <p class="text-xl text-blue-100 max-w-3xl mx-auto">
+        <p class="text-xl text-white/75 max-w-3xl mx-auto">
           {contact.subtitle}
         </p>
       </div>
@@ -34,8 +34,8 @@ const { contact } = site.home;
                 </svg>
               </div>
               <div>
-                <p class="text-blue-100 text-sm">Email</p>
-                <a href={`mailto:${site.contact.email}`} class="text-white hover:text-blue-200 transition font-medium">
+                <p class="text-white/70 text-sm">電郵</p>
+                <a href={`mailto:${site.contact.email}`} class="text-white hover:text-gold transition font-medium">
                   {site.contact.email}
                 </a>
               </div>
@@ -47,10 +47,10 @@ const { contact } = site.home;
             <div class="space-y-4">
               {contact.reasons.map((reason) => (
                 <div class="flex items-start">
-                  <svg class="w-6 h-6 text-green-400 mr-3 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <svg class="w-6 h-6 text-gold mr-3 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
                     <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
                   </svg>
-                  <p class="text-blue-100">{reason}</p>
+                  <p class="text-white/80">{reason}</p>
                 </div>
               ))}
             </div>
@@ -62,49 +62,49 @@ const { contact } = site.home;
           <form action={site.contact.formAction} method="POST" class="space-y-6">
             <div class="grid md:grid-cols-2 gap-6">
               <div>
-                <label for="name" class="block text-gray-700 font-medium mb-2">Full Name</label>
+                <label for="name" class="block text-gray-700 font-medium mb-2">{contact.form.name}</label>
                 <input
                   type="text"
                   id="name"
                   name="name"
                   required
-                  class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors"
-                  placeholder="Your full name"
+                  class="w-full px-4 py-3 border border-line rounded-xl focus:ring-2 focus:ring-gold focus:border-transparent transition-colors"
+                  placeholder={contact.form.namePlaceholder}
                 />
               </div>
               
               <div>
-                <label for="email" class="block text-gray-700 font-medium mb-2">Email Address</label>
+                <label for="email" class="block text-gray-700 font-medium mb-2">{contact.form.email}</label>
                 <input
                   type="email"
                   id="email"
                   name="email"
                   required
-                  class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors"
-                  placeholder="your@email.com"
+                  class="w-full px-4 py-3 border border-line rounded-xl focus:ring-2 focus:ring-gold focus:border-transparent transition-colors"
+                  placeholder={contact.form.emailPlaceholder}
                 />
               </div>
             </div>
             
             <div>
-              <label for="company" class="block text-gray-700 font-medium mb-2">Company</label>
+              <label for="company" class="block text-gray-700 font-medium mb-2">{contact.form.company}</label>
               <input
                 type="text"
                 id="company"
                 name="company"
-                class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors"
-                placeholder="Your company name"
+                class="w-full px-4 py-3 border border-line rounded-xl focus:ring-2 focus:ring-gold focus:border-transparent transition-colors"
+                placeholder={contact.form.companyPlaceholder}
               />
             </div>
             
             <div>
-              <label for="service" class="block text-gray-700 font-medium mb-2">Service Interest</label>
+              <label for="service" class="block text-gray-700 font-medium mb-2">{contact.form.service}</label>
               <select
                 id="service"
                 name="service"
-                class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors"
+                class="w-full px-4 py-3 border border-line rounded-xl focus:ring-2 focus:ring-gold focus:border-transparent transition-colors"
               >
-                <option value="">Select a service</option>
+                <option value="">{contact.form.servicePlaceholder}</option>
                 {site.formServices.map((option) => (
                   <option value={option.value}>{option.label}</option>
                 ))}
@@ -112,19 +112,19 @@ const { contact } = site.home;
             </div>
             
             <div>
-              <label for="message" class="block text-gray-700 font-medium mb-2">Message</label>
+              <label for="message" class="block text-gray-700 font-medium mb-2">{contact.form.message}</label>
               <textarea
                 id="message"
                 name="message"
                 rows="4"
-                class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors resize-none"
-                placeholder="Tell us about your business needs and goals..."
+                class="w-full px-4 py-3 border border-line rounded-xl focus:ring-2 focus:ring-gold focus:border-transparent transition-colors resize-none"
+                placeholder={contact.form.messagePlaceholder}
               ></textarea>
             </div>
             
             <button
               type="submit"
-              class="w-full bg-secondary text-white px-8 py-4 rounded-xl font-bold hover:bg-blue-700 transition-colors shadow-lg hover:shadow-xl"
+              class="w-full bg-gold text-white px-8 py-4 rounded-xl font-bold hover:bg-primary transition-colors"
             >
               {site.cta.formSubmit}
             </button>

@@ -2,7 +2,7 @@
 import { site } from '../data/site';
 ---
 
-<header class="fixed w-full top-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-100">
+<header class="fixed w-full top-0 z-50 bg-cream/90 backdrop-blur-md border-b border-line">
   <nav class="container mx-auto px-6 py-4">
     <div class="flex justify-between items-center">
       <a href="/" class="text-2xl font-bold text-primary">
@@ -12,7 +12,7 @@ import { site } from '../data/site';
         {site.nav.map((item) => (
           <a href={item.href} class="text-gray-600 hover:text-primary transition-colors font-medium">{item.label}</a>
         ))}
-        <a href={site.cta.nav.href} class="bg-primary text-white px-6 py-2.5 rounded-full hover:bg-gray-800 transition-colors font-medium">
+        <a href={site.cta.nav.href} class="bg-primary text-white px-6 py-2.5 rounded-full hover:bg-black transition-colors font-medium">
           {site.cta.nav.label}
         </a>
       </div>
@@ -28,7 +28,7 @@ import { site } from '../data/site';
       {site.nav.map((item) => (
         <a href={item.href} class="block text-gray-600 hover:text-primary transition-colors py-2 font-medium">{item.label}</a>
       ))}
-      <a href={site.cta.nav.href} class="block bg-primary text-white px-6 py-2.5 rounded-full hover:bg-gray-800 transition-colors text-center font-medium">
+      <a href={site.cta.nav.href} class="block bg-primary text-white px-6 py-2.5 rounded-full hover:bg-black transition-colors text-center font-medium">
         {site.cta.nav.label}
       </a>
     </div>
