@@ -11,5 +11,6 @@ alwaysApply: true
 - Read `docs/2027-rebrand.md` before any branding or service-offering change.
 - Do not invent 2027 brand, prices, services, stats, or testimonials.
 - Keep the current live look until the owner approves a rebrand.
-- Verify `/`, `/about`, and `/course` after content changes.
+- Keep the site in Traditional Chinese.
+- Verify `/` and `/about` after content changes.
 - Open a pull request. Do not merge to `main` unless the owner explicitly asks.

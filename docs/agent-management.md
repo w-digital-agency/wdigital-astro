@@ -1,6 +1,6 @@
 # Agent management for the W Digital website
 
-The W Digital website is managed by Grok Bot and other agents. The owner remains the only person who can approve a production merge.
+The W Digital website is managed by Muse, WorkBuddy, Grok Bot, and other agents. The owner remains the only person who can approve a production merge.
 
 Repository: https://github.com/w-digital-agency/wdigital-astro
 
@@ -8,8 +8,8 @@ Repository: https://github.com/w-digital-agency/wdigital-astro
 
 | Role | Agent examples | Job |
 | --- | --- | --- |
-| Website Developer | Grok Bot, Cursor Cloud Agent, Claude, Copilot, Gemini, Codex | Change the repo, build, verify, open a pull request |
-| Content Team | Grok Bot Content Team or any writing agent | Draft website copy. Hand approved copy to Website Developer |
+| Website Developer | Grok Bot, Muse, WorkBuddy, Cursor Cloud Agent, and other coding agents | Change the repo, build, verify, open a pull request |
+| Content Team | Muse, WorkBuddy, Grok Bot, or any writing agent | Draft Traditional Chinese website copy. Hand approved copy to Website Developer |
 | Chief of Staff / reviewer | Grok Bot Chief of Staff or a review agent | Check the preview against the owner's request. QC is not merge approval |
 | Owner | Tony | Approve production. Explicit wording is required |
 
@@ -18,7 +18,7 @@ Repository: https://github.com/w-digital-agency/wdigital-astro
 1. Read `AGENTS.md`, `docs/website-control.md`, and `docs/2027-rebrand.md`.
 2. Edit `src/data/site.ts` first for brand, copy, services, contact, and SEO.
 3. Do not invent 2027 branding, prices, services, stats, or testimonials.
-4. Run `npm run build` and check `/`, `/about`, and `/course`.
+4. Run `npm run build` and check `/` and `/about`. `/course` redirects home.
 5. Open a pull request. Do not push to `main`.
 6. Do not merge unless the owner explicitly says to merge, for example "merge" or "上線". "OK" is not approval.
 7. Do not send email, publish social posts, or change DNS as part of a website edit.

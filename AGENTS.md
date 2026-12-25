@@ -1,10 +1,10 @@
 # AGENTS.md
 
-Instructions for Grok Bot, Cursor Cloud Agents, and any other coding agent working in this repository.
+Instructions for Muse, WorkBuddy, Grok Bot, and any other coding agent working in this repository.
 
 ## Cursor Cloud specific instructions
 
-This is the W Digital Agency website: [w-digital-agency/wdigital-astro](https://github.com/w-digital-agency/wdigital-astro). It is a static Astro site. There is **no backend, no database, and no external services** required for local development.
+This is the W Digital website: [w-digital-agency/wdigital-astro](https://github.com/w-digital-agency/wdigital-astro). It is a Traditional Chinese static Astro site for Hong Kong SMEs. There is **no backend, no database, and no external services** required for local development.
 
 ### Services
 
@@ -32,7 +32,7 @@ Agents that update this site should start in `src/data/site.ts`. That file holds
 - Read `docs/website-control.md` before making site updates.
 - Read `docs/2027-rebrand.md` before any 2027 branding or service-offering work.
 
-Do not invent 2027 brand, pricing, or service claims. Wait for owner-approved copy.
+Do not invent prices, client results, testimonials, or official partnership claims. Wait for owner-approved copy. Keep the site in Traditional Chinese.
 
 ### Approval gates
 
