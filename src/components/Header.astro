@@ -1,16 +1,19 @@
+---
+import { site } from '../data/site';
+---
+
 <header class="fixed w-full top-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-100">
   <nav class="container mx-auto px-6 py-4">
     <div class="flex justify-between items-center">
       <a href="/" class="text-2xl font-bold text-primary">
-        WDigital
+        {site.brand.name}
       </a>
       <div class="hidden md:flex items-center space-x-8">
-        <a href="/about" class="text-gray-600 hover:text-primary transition-colors font-medium">About</a>
-        <a href="/#services" class="text-gray-600 hover:text-primary transition-colors font-medium">Services</a>
-        <a href="/#testimonials" class="text-gray-600 hover:text-primary transition-colors font-medium">Testimonials</a>
-        <a href="/course" class="text-gray-600 hover:text-primary transition-colors font-medium">AI Course</a>
-        <a href="/#contact" class="bg-primary text-white px-6 py-2.5 rounded-full hover:bg-gray-800 transition-colors font-medium">
-          Get Started
+        {site.nav.map((item) => (
+          <a href={item.href} class="text-gray-600 hover:text-primary transition-colors font-medium">{item.label}</a>
+        ))}
+        <a href={site.cta.nav.href} class="bg-primary text-white px-6 py-2.5 rounded-full hover:bg-gray-800 transition-colors font-medium">
+          {site.cta.nav.label}
         </a>
       </div>
       <div class="md:hidden">
@@ -22,12 +25,11 @@
       </div>
     </div>
     <div id="mobile-menu" class="hidden md:hidden mt-4 space-y-4 pb-4">
-      <a href="/about" class="block text-gray-600 hover:text-primary transition-colors py-2 font-medium">About</a>
-      <a href="/#services" class="block text-gray-600 hover:text-primary transition-colors py-2 font-medium">Services</a>
-      <a href="/#testimonials" class="block text-gray-600 hover:text-primary transition-colors py-2 font-medium">Testimonials</a>
-      <a href="/course" class="block text-gray-600 hover:text-primary transition-colors py-2 font-medium">AI Course</a>
-      <a href="/#contact" class="block bg-primary text-white px-6 py-2.5 rounded-full hover:bg-gray-800 transition-colors text-center font-medium">
-        Get Started
+      {site.nav.map((item) => (
+        <a href={item.href} class="block text-gray-600 hover:text-primary transition-colors py-2 font-medium">{item.label}</a>
+      ))}
+      <a href={site.cta.nav.href} class="block bg-primary text-white px-6 py-2.5 rounded-full hover:bg-gray-800 transition-colors text-center font-medium">
+        {site.cta.nav.label}
       </a>
     </div>
   </nav>

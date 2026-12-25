@@ -6,9 +6,10 @@ import CourseFeatures from '../../components/course/CourseFeatures.astro';
 import CourseCurriculum from '../../components/course/CourseCurriculum.astro';
 import CoursePricing from '../../components/course/CoursePricing.astro';
 import CourseRegister from '../../components/course/CourseRegister.astro';
+import { site } from '../../data/site';
 ---
 
-<Layout title="AI x 數碼營銷實戰攻略：4天解鎖中小企增長引擎！">
+<Layout title={site.course.title}>
   <CourseHeader />
   <main class="container mx-auto px-4 py-8">
     <CourseHero />

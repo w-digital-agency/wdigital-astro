@@ -1,6 +1,7 @@
 ---
 import SEO from '../components/SEO.astro';
 import Analytics from '../components/Analytics.astro';
+import { site } from '../data/site';
 
 interface Props {
   title: string;
@@ -12,7 +13,7 @@ interface Props {
 
 const { 
   title, 
-  description = "Transform your business with AI-powered solutions, automation, and expert digital marketing strategies. Get free consultation today.",
+  description = site.seo.defaultDescription,
   keywords,
   image,
   structuredData 
@@ -20,11 +21,11 @@ const {
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={site.brand.locale}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/png" href="https://wdigital.s3.ap-southeast-1.amazonaws.com/images/W-Digital-favicon-6464.png" />
+    <link rel="icon" type="image/png" href={site.brand.favicon} />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">

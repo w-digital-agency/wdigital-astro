@@ -1,3 +1,9 @@
+---
+import { site } from '../data/site';
+
+const { contact } = site.home;
+---
+
 <section id="contact" class="py-24 bg-primary">
   <div class="container mx-auto px-6">
     <div class="max-w-5xl mx-auto">
@@ -7,19 +13,19 @@
             <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"></path>
             <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"></path>
           </svg>
-          Get In Touch
+          {contact.eyebrow}
         </div>
         <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">
-          Ready to Transform Your Business?
+          {contact.title}
         </h2>
         <p class="text-xl text-blue-100 max-w-3xl mx-auto">
-          Get a free consultation and discover how AI can 4X your performance. Let's discuss your specific needs and create a customized solution.
+          {contact.subtitle}
         </p>
       </div>
       
       <div class="grid lg:grid-cols-2 gap-12">
         <div class="text-white">
-          <h3 class="text-2xl font-bold mb-8">Let's Connect</h3>
+          <h3 class="text-2xl font-bold mb-8">{contact.connectTitle}</h3>
           <div class="space-y-6">
             <div class="flex items-center">
               <div class="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center mr-4">
@@ -29,47 +35,31 @@
               </div>
               <div>
                 <p class="text-blue-100 text-sm">Email</p>
-                <a href="mailto:info@wdigitalagency.com" class="text-white hover:text-blue-200 transition font-medium">
-                  info@wdigitalagency.com
+                <a href={`mailto:${site.contact.email}`} class="text-white hover:text-blue-200 transition font-medium">
+                  {site.contact.email}
                 </a>
               </div>
             </div>
           </div>
           
           <div class="mt-12">
-            <h4 class="text-xl font-bold mb-6">Why Choose WDigital?</h4>
+            <h4 class="text-xl font-bold mb-6">{contact.reasonsTitle}</h4>
             <div class="space-y-4">
-              <div class="flex items-start">
-                <svg class="w-6 h-6 text-green-400 mr-3 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
-                </svg>
-                <p class="text-blue-100">13+ years of digital marketing experience</p>
-              </div>
-              <div class="flex items-start">
-                <svg class="w-6 h-6 text-green-400 mr-3 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
-                </svg>
-                <p class="text-blue-100">Proven AI implementation track record</p>
-              </div>
-              <div class="flex items-start">
-                <svg class="w-6 h-6 text-green-400 mr-3 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
-                </svg>
-                <p class="text-blue-100">Customized solutions for your business</p>
-              </div>
-              <div class="flex items-start">
-                <svg class="w-6 h-6 text-green-400 mr-3 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
-                </svg>
-                <p class="text-blue-100">Ongoing support and training</p>
-              </div>
+              {contact.reasons.map((reason) => (
+                <div class="flex items-start">
+                  <svg class="w-6 h-6 text-green-400 mr-3 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                  </svg>
+                  <p class="text-blue-100">{reason}</p>
+                </div>
+              ))}
             </div>
           </div>
         </div>
         
         <div class="bg-white p-8 rounded-2xl shadow-xl">
-          <h3 class="text-2xl font-bold text-primary mb-6">Request Free Consultation</h3>
-          <form action="https://formspree.io/f/mvgpjneq" method="POST" class="space-y-6">
+          <h3 class="text-2xl font-bold text-primary mb-6">{contact.formTitle}</h3>
+          <form action={site.contact.formAction} method="POST" class="space-y-6">
             <div class="grid md:grid-cols-2 gap-6">
               <div>
                 <label for="name" class="block text-gray-700 font-medium mb-2">Full Name</label>
@@ -115,14 +105,9 @@
                 class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors"
               >
                 <option value="">Select a service</option>
-                <option value="ai-consultation">AI Consultation</option>
-                <option value="ai-coaching">AI Coaching & Education</option>
-                <option value="n8n-automation">N8N Automation</option>
-                <option value="digital-marketing">Digital Marketing with AI</option>
-                <option value="digital-advertising">Digital Advertising & Optimisation</option>
-                <option value="ecommerce-automation">E-Commerce Automation</option>
-                <option value="multiple">Multiple Services</option>
-                <option value="other">Other</option>
+                {site.formServices.map((option) => (
+                  <option value={option.value}>{option.label}</option>
+                ))}
               </select>
             </div>
             
@@ -141,7 +126,7 @@
               type="submit"
               class="w-full bg-secondary text-white px-8 py-4 rounded-xl font-bold hover:bg-blue-700 transition-colors shadow-lg hover:shadow-xl"
             >
-              Get Free Consultation
+              {site.cta.formSubmit}
             </button>
           </form>
         </div>
@@ -150,26 +135,26 @@
   </div>
 </section>
 
-<script>
+<script define:vars={{ formAction: site.contact.formAction }}>
   // Google Analytics event tracking for contact form
   document.addEventListener('DOMContentLoaded', function() {
-    const contactForm = document.querySelector('form[action="https://formspree.io/f/mvgpjneq"]');
+    const contactForm = document.querySelector(`form[action="${formAction}"]`);
     
     if (contactForm) {
       contactForm.addEventListener('submit', function(e) {
         // Get form data for enhanced tracking
-        const formData = new FormData(contactForm as HTMLFormElement);
+        const formData = new FormData(contactForm);
         const serviceName = formData.get('service')?.toString() || 'not_specified';
         const hasCompany = formData.get('company') ? 'yes' : 'no';
         
         // Track the contact form submission
-        if (typeof (window as any).trackContactForm === 'function') {
-          (window as any).trackContactForm();
+        if (typeof window.trackContactForm === 'function') {
+          window.trackContactForm();
         }
         
         // Track additional custom event with more details
-        if (typeof (window as any).trackEvent === 'function') {
-          (window as any).trackEvent('form_submit', {
+        if (typeof window.trackEvent === 'function') {
+          window.trackEvent('form_submit', {
             event_category: 'contact',
             event_label: 'consultation_request',
             service_interest: serviceName,
@@ -179,8 +164,8 @@
         }
         
         // Track service-specific interest
-        if (serviceName && serviceName !== 'not_specified' && typeof (window as any).trackEvent === 'function') {
-          (window as any).trackEvent('service_interest', {
+        if (serviceName && serviceName !== 'not_specified' && typeof window.trackEvent === 'function') {
+          window.trackEvent('service_interest', {
             event_category: 'lead_qualification',
             event_label: serviceName,
             form_location: 'contact_form'
@@ -188,8 +173,8 @@
         }
         
         // Optional: Track form completion funnel
-        if (typeof (window as any).gtag === 'function') {
-          (window as any).gtag('event', 'conversion', {
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', 'conversion', {
             'send_to': 'G-F3P521BE2K/contact_form_submit'
           });
         }
@@ -205,23 +190,22 @@
       const formFields = contactForm.querySelectorAll('input, select, textarea');
       formFields.forEach(field => {
         field.addEventListener('focus', function() {
-          const element = field as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
-          if (typeof (window as any).trackEvent === 'function') {
-            (window as any).trackEvent('form_field_focus', {
+          if (typeof window.trackEvent === 'function') {
+            window.trackEvent('form_field_focus', {
               event_category: 'form_interaction',
-              event_label: element.name || element.id,
-              field_type: element.type || element.tagName.toLowerCase()
+              event_label: field.name || field.id,
+              field_type: field.type || field.tagName.toLowerCase()
             });
           }
         });
       });
       
       // Track service selection specifically
-      const serviceSelect = contactForm.querySelector('#service') as HTMLSelectElement;
+      const serviceSelect = contactForm.querySelector('#service');
       if (serviceSelect) {
         serviceSelect.addEventListener('change', function() {
-          if (this.value && typeof (window as any).trackEvent === 'function') {
-            (window as any).trackEvent('service_selection', {
+          if (this.value && typeof window.trackEvent === 'function') {
+            window.trackEvent('service_selection', {
               event_category: 'lead_qualification',
               event_label: this.value,
               selection_method: 'dropdown'
