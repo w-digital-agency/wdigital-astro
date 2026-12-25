@@ -1,0 +1,19 @@
+---
+import { site } from '../data/site';
+---
+
+<footer class="bg-primary text-white py-12">
+  <div class="container mx-auto px-6">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+      <div>
+        <p class="text-xl font-bold">{site.brand.name}</p>
+        <p class="text-white/70 mt-2">{site.brand.tagline}</p>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-4 sm:gap-8 text-white/80">
+        <a href={`mailto:${site.contact.email}`} class="hover:text-gold transition-colors">{site.contact.email}</a>
+        <a href={site.social.instagram} target="_blank" rel="noopener noreferrer" class="hover:text-gold transition-colors">Instagram</a>
+        <a href="/about" class="hover:text-gold transition-colors">關於我們</a>
+      </div>
+    </div>
+  </div>
+</footer>
