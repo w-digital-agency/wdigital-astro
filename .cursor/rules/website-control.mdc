@@ -1,0 +1,14 @@
+---
+description: Control the W Digital website from the shared content file and wait for 2027 rebrand approval
+alwaysApply: true
+---
+
+# W Digital website control
+
+- Treat `src/data/site.ts` as the control surface for brand, copy, services, testimonials, contact, and SEO.
+- Read `docs/website-control.md` before changing the site.
+- Read `docs/2027-rebrand.md` before any branding or service-offering change.
+- Do not invent 2027 brand, prices, services, stats, or testimonials.
+- Keep the current live look until the owner approves a rebrand.
+- Verify `/`, `/about`, and `/course` after content changes.
+- Open a pull request. Do not merge to `main` unless the owner asks.

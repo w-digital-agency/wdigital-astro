@@ -1,0 +1,40 @@
+# AGENTS.md
+
+## Cursor Cloud specific instructions
+
+This is the W Digital Agency website: [w-digital-agency/wdigital-astro](https://github.com/w-digital-agency/wdigital-astro). It is a static Astro site. There is **no backend, no database, and no external services** required for local development.
+
+### Services
+
+| Service | Command | Port | Notes |
+|---------|---------|------|-------|
+| Astro dev server | `npm run dev` | 4321 | Only service needed |
+
+### Key commands
+
+See `package.json` scripts and the README for the full list. Summary:
+
+- **Dev server**: `npm run dev` (port 4321)
+- **Build**: `npm run build` (outputs to `dist/`)
+- **Type check**: `npm run check` (requires `@astrojs/check` and `typescript` — install with `npm install @astrojs/check typescript` if missing)
+- **Lint**: `npm run lint` (currently a no-op echo placeholder)
+
+### Website control surface
+
+Cloud agents that update this site should start in `src/data/site.ts`. That file holds brand, navigation, homepage copy, services, testimonials, contact details, about-page copy, and SEO.
+
+- Edit `src/data/site.ts` for copy, services, contact, and SEO changes.
+- Edit Astro components only when layout or interaction must change.
+- Edit `tailwind.config.mjs` when brand colours change.
+- Read `docs/website-control.md` before making site updates.
+- Read `docs/2027-rebrand.md` before any 2027 branding or service-offering work.
+
+Do not invent 2027 brand, pricing, or service claims. Wait for owner-approved copy.
+
+Production deploys from `main` through GitHub Pages (`.github/workflows/astro.yml`). Open a pull request; do not push unreviewed content to `main`.
+
+### Caveats
+
+- `npm run check` exits with errors in `src/components/Analytics.astro` due to inline Google Analytics/GTM scripts in strict TypeScript mode. These are pre-existing and do not affect builds or runtime.
+- The `astro check` command will interactively prompt to install `@astrojs/check` and `typescript` if they are not present as dependencies.
+- Google Analytics is disabled in some local setups; analytics-related features may not fire in `npm run dev`.
