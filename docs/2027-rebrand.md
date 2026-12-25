@@ -29,10 +29,10 @@ These notes are context only. Do not apply them to the public website until the 
 - Whether the AI course page stays, changes, or is retired
 - Domain and SEO titles (`wdigital.tech`, `wdigitalagency.com`)
 
-## How a cloud agent should run the 2027 update
+## How Grok Bot or another agent should run the 2027 update
 
 1. Collect the approved brand and offering from the owner.
 2. Update `src/data/site.ts`.
 3. Update `tailwind.config.mjs` and component styling only after the visual system is approved.
 4. Verify every page in the browser.
-5. Open a pull request for review. Do not merge without owner approval.
+5. Open a pull request for review. Do not merge without explicit owner approval.

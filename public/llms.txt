@@ -1,0 +1,20 @@
+# W Digital
+
+> W Digital Agency website. Agents that maintain this site should use the GitHub repository, not scrape-and-rewrite the live pages.
+
+- Site: https://www.wdigitalagency.com/
+- Source: https://github.com/w-digital-agency/wdigital-astro
+- Agent instructions: https://github.com/w-digital-agency/wdigital-astro/blob/main/AGENTS.md
+- Content control file: src/data/site.ts
+
+## Pages
+
+- Home: /
+- About: /about
+- AI Course: /course
+
+## Agent rules
+
+- Draft changes in a pull request.
+- Do not treat a preview deploy as production approval.
+- 2027 branding and services stay unpublished until the owner approves them.

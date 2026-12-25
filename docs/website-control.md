@@ -4,7 +4,7 @@ This repository is the W Digital Agency website:
 
 https://github.com/w-digital-agency/wdigital-astro
 
-A Cursor Cloud Agent controls the site by changing this repo, opening a pull request, and verifying the preview locally. Production publishes from `main` via GitHub Pages.
+Grok Bot and other agents control the site by changing this repo, opening a pull request, and verifying the preview. Production publishes from `main`. Role and approval rules live in `docs/agent-management.md`.
 
 ## Control surface
 
@@ -24,13 +24,13 @@ A Cursor Cloud Agent controls the site by changing this repo, opening a pull req
 
 ## Agent workflow
 
-1. Read `AGENTS.md`, this file, and `docs/2027-rebrand.md`.
+1. Read `AGENTS.md`, `docs/agent-management.md`, this file, and `docs/2027-rebrand.md`.
 2. Confirm the requested change against owner-approved copy. Do not invent services, prices, stats, or testimonials.
 3. Update `src/data/site.ts` first.
 4. Change components only if the layout cannot express the new content.
 5. Run `npm run build`.
 6. Run `npm run dev` and check `/`, `/about`, and `/course` in the browser, including the contact form fields.
-7. Open a pull request. Do not merge unless the owner asks.
+7. Open a pull request. Do not merge unless the owner explicitly asks.
 
 ## Guardrails
 

@@ -1,5 +1,7 @@
 # AGENTS.md
 
+Instructions for Grok Bot, Cursor Cloud Agents, and any other coding agent working in this repository.
+
 ## Cursor Cloud specific instructions
 
 This is the W Digital Agency website: [w-digital-agency/wdigital-astro](https://github.com/w-digital-agency/wdigital-astro). It is a static Astro site. There is **no backend, no database, and no external services** required for local development.
@@ -21,17 +23,24 @@ See `package.json` scripts and the README for the full list. Summary:
 
 ### Website control surface
 
-Cloud agents that update this site should start in `src/data/site.ts`. That file holds brand, navigation, homepage copy, services, testimonials, contact details, about-page copy, and SEO.
+Agents that update this site should start in `src/data/site.ts`. That file holds brand, navigation, homepage copy, services, testimonials, contact details, about-page copy, and SEO.
 
 - Edit `src/data/site.ts` for copy, services, contact, and SEO changes.
 - Edit Astro components only when layout or interaction must change.
 - Edit `tailwind.config.mjs` when brand colours change.
+- Read `docs/agent-management.md` for roles, handoff, and approval gates.
 - Read `docs/website-control.md` before making site updates.
 - Read `docs/2027-rebrand.md` before any 2027 branding or service-offering work.
 
 Do not invent 2027 brand, pricing, or service claims. Wait for owner-approved copy.
 
-Production deploys from `main` through GitHub Pages (`.github/workflows/astro.yml`). Open a pull request; do not push unreviewed content to `main`.
+### Approval gates
+
+- Open a pull request for every site change.
+- Preview deploys on Netlify and Cloudflare Pages are for review only.
+- Do not merge to `main` unless the owner explicitly asks to merge or publish.
+- "OK" is not merge approval.
+- Do not send email or publish social posts from a website task.
 
 ### Caveats
 
