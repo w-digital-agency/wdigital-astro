@@ -12,7 +12,7 @@ Grok Bot and other agents control the site by changing this repo, opening a pull
 | --- | --- |
 | Brand name, favicon, logo, theme colour, public URLs | `src/data/site.ts` → `brand` |
 | Navigation and CTA labels | `src/data/site.ts` → `nav`, `cta` |
-| Homepage hero, section headings | `src/data/site.ts` → `home` |
+| Homepage hero, section headings, hero video | `src/data/site.ts` → `home` |
 | Service offering and contact-form options | `src/data/site.ts` → `services`, `formServices` |
 | About page copy and process steps | `src/data/site.ts` → `about` |
 | FDE comparison, tools, data readiness | `src/data/site.ts` → `home.fde`, `home.tools`, `home.readiness` |
@@ -35,6 +35,6 @@ Grok Bot and other agents control the site by changing this repo, opening a pull
 
 - Keep the site in Traditional Chinese written style (書面語), not colloquial Cantonese.
 - Keep the cream, black, and gold visual system unless the owner asks to change it.
-- The public layout follows a photo-led editorial format: full-bleed hero, large headlines, and scene photography. Do not copy another brand's logo, colours, or copyrighted images.
+- The public layout follows a photo-led editorial format: full-bleed hero, large headlines, and scene photography. The homepage hero may use a muted looping background video, with the still image as fallback. Do not copy another brand's logo, colours, or copyrighted images.
 - Keep Formspree, analytics IDs, and deployment config unless the owner asks to change them.
 - Do not publish social posts or send email as part of a website update.

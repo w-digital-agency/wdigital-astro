@@ -10,6 +10,19 @@ const { hero } = site.home;
     alt={hero.image.alt}
     class="absolute inset-0 h-full w-full object-cover"
   />
+  <video
+    id="hero-video"
+    class="absolute inset-0 h-full w-full object-cover"
+    autoplay
+    muted
+    loop
+    playsinline
+    preload="metadata"
+    poster={hero.image.src}
+    aria-hidden="true"
+  >
+    <source src={hero.video.src} type={hero.video.type} />
+  </video>
   <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/35 to-black/25"></div>
 
   <div class="relative mx-auto flex min-h-screen max-w-7xl flex-col justify-end px-6 pb-16 pt-32 md:px-10 md:pb-20">
@@ -37,3 +50,32 @@ const { hero } = site.home;
     </a>
   </div>
 </section>
+
+<script>
+  const video = document.getElementById('hero-video');
+  if (video) {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const syncPlayback = () => {
+      if (reduceMotion.matches) {
+        video.pause();
+        video.removeAttribute('autoplay');
+        video.classList.add('hidden');
+      } else {
+        video.classList.remove('hidden');
+        video.play().catch(function () {
+          video.classList.add('hidden');
+        });
+      }
+    };
+    syncPlayback();
+    reduceMotion.addEventListener('change', syncPlayback);
+  }
+</script>
+
+<style>
+  @media (prefers-reduced-motion: reduce) {
+    #hero-video {
+      display: none;
+    }
+  }
+</style>

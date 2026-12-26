@@ -98,8 +98,12 @@ export const site = {
       subtitle: 'W Digital 以外聘顧問身份，協助香港中小企選擇工具、整理資料，並把 AI 助手接入日常營運。',
       subtitleAccent: 'AI 負責跟進，由人作出決定。',
       image: {
-        src: '/images/hk-street.jpg',
+        src: '/images/hero-harbour.jpg',
         alt: '香港維港夜景',
+      },
+      video: {
+        src: '/videos/hero-harbour.mp4',
+        type: 'video/mp4',
       },
     },
     statement: {
