@@ -1,0 +1,28 @@
+---
+import { site } from '../data/site';
+
+const { statement } = site.home;
+---
+
+<section id="statement" class="bg-cream px-6 py-24 md:py-32">
+  <div class="mx-auto max-w-5xl text-center">
+    <p class="mb-6 text-sm font-semibold tracking-[0.2em] text-gold">{site.brand.name}</p>
+    <h2 class="display-title text-4xl font-semibold leading-tight text-primary md:text-6xl">
+      <span class="block">{statement.title}</span>
+      <span class="mt-2 block italic">{statement.titleAccent}</span>
+    </h2>
+  </div>
+
+  <div class="mx-auto mt-20 grid max-w-6xl gap-12 md:grid-cols-3">
+    {statement.actions.map((action) => (
+      <article>
+        <h3 class="text-2xl font-semibold text-primary">{action.title}</h3>
+        <p class="mt-4 min-h-[5.5rem] text-muted leading-relaxed">{action.detail}</p>
+        <a href={action.href} class="mt-6 inline-flex items-center rounded-full bg-gold px-5 py-2.5 text-sm font-semibold text-white hover:bg-primary">
+          {action.cta}
+          <span class="ml-2" aria-hidden="true">→</span>
+        </a>
+      </article>
+    ))}
+  </div>
+</section>

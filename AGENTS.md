@@ -32,7 +32,7 @@ Agents that update this site should start in `src/data/site.ts`. That file holds
 - Read `docs/website-control.md` before making site updates.
 - Read `docs/2027-rebrand.md` before any 2027 branding or service-offering work.
 
-Do not invent prices, client results, testimonials, or official partnership claims. Wait for owner-approved copy. Keep the site in Traditional Chinese.
+Do not invent prices, client results, testimonials, or official partnership claims. Wait for owner-approved copy. Keep the site in Traditional Chinese written style (書面語).
 
 ### Approval gates
 

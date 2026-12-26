@@ -2,37 +2,129 @@
 import { site } from '../data/site';
 ---
 
-<section id="services" class="py-24 bg-white">
-  <div class="container mx-auto px-6">
-    <div class="text-center mb-16">
-      <div class="inline-flex items-center px-4 py-2 bg-gold text-white rounded-full text-sm font-medium mb-6">
-        {site.home.services.eyebrow}
-      </div>
-      <h2 class="text-4xl md:text-5xl font-bold text-primary mb-6">
-        {site.home.services.title}
-      </h2>
-      <p class="text-xl text-muted max-w-3xl mx-auto">
-        {site.home.services.subtitle}
-      </p>
-    </div>
+<section id="services" class="bg-white py-24 md:py-32">
+  <div class="mx-auto max-w-4xl px-6 text-center">
+    <p class="mb-5 text-xs font-semibold tracking-[0.22em] text-muted">{site.home.services.eyebrow}</p>
+    <h2 class="display-title text-4xl font-semibold leading-tight text-primary md:text-6xl">
+      <span class="block">{site.home.services.title}</span>
+      <span class="block">{site.home.services.titleAccent}</span>
+    </h2>
+    <p class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted">
+      {site.home.services.subtitle}
+    </p>
+  </div>
 
-    <div class="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
-      {site.services.map((service, index) => (
-        <article class="overflow-hidden rounded-[28px] border border-line bg-cream/40">
-          <img
-            src={service.image.src}
-            alt={service.image.alt}
-            class="w-full h-52 object-cover"
-          />
-          <div class="p-8">
-            <div class="flex items-center justify-between mb-4">
-              <span class="text-sm font-medium text-gold">0{index + 1}</span>
-            </div>
-            <h3 class="text-2xl font-bold text-primary mb-4">{service.title}</h3>
-            <p class="text-muted leading-relaxed">{service.description}</p>
+  <div class="relative mt-16">
+    <div
+      id="service-track"
+      class="flex snap-x snap-mandatory gap-5 overflow-x-auto px-6 pb-4 [scrollbar-width:none] md:px-[12vw] [&::-webkit-scrollbar]:hidden"
+    >
+      {site.services.map((service) => (
+        <article class="relative h-[24rem] w-[78vw] shrink-0 snap-center overflow-hidden rounded-[28px] md:h-[28rem] md:w-[34rem]">
+          <img src={service.image.src} alt={service.image.alt} class="h-full w-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent"></div>
+          <div class="absolute inset-x-0 bottom-0 p-7 text-white">
+            <h3 class="display-title text-3xl font-semibold md:text-4xl">{service.title}</h3>
+            <p class="mt-3 max-w-md text-sm leading-relaxed text-white/85">{service.description}</p>
+            <a href="#contact" class="mt-5 inline-flex items-center text-sm font-semibold underline underline-offset-4">
+              {site.home.services.cta}
+            </a>
           </div>
         </article>
       ))}
     </div>
+
+    <div class="mt-8 flex items-center justify-center gap-4">
+      <button
+        id="service-prev"
+        type="button"
+        class="flex h-11 w-11 items-center justify-center rounded-full border border-line text-primary hover:border-gold disabled:cursor-not-allowed disabled:opacity-40"
+        aria-label={site.home.services.prevLabel}
+      >
+        ‹
+      </button>
+      <p id="service-count" class="min-w-[4.5rem] text-center text-sm text-muted">1 / {site.services.length}</p>
+      <button
+        id="service-next"
+        type="button"
+        class="flex h-11 w-11 items-center justify-center rounded-full border border-line text-primary hover:border-gold disabled:cursor-not-allowed disabled:opacity-40"
+        aria-label={site.home.services.nextLabel}
+      >
+        ›
+      </button>
+    </div>
   </div>
 </section>
+
+<script>
+  function initServiceCarousel() {
+    const track = document.getElementById('service-track');
+    const prev = document.getElementById('service-prev');
+    const next = document.getElementById('service-next');
+    const count = document.getElementById('service-count');
+    if (!track || !prev || !next || !count) return;
+
+    const cards = Array.from(track.querySelectorAll('article'));
+    if (cards.length === 0) return;
+
+    let index = 0;
+
+    function targetLeft(card) {
+      const trackRect = track.getBoundingClientRect();
+      const cardRect = card.getBoundingClientRect();
+      return track.scrollLeft + (cardRect.left - trackRect.left) - (trackRect.width - cardRect.width) / 2;
+    }
+
+    function nearestIndex() {
+      const trackBox = track.getBoundingClientRect();
+      const trackCenter = trackBox.left + trackBox.width / 2;
+      let closest = 0;
+      let distance = Number.POSITIVE_INFINITY;
+      cards.forEach(function (card, cardIndex) {
+        const cardBox = card.getBoundingClientRect();
+        const cardCenter = cardBox.left + cardBox.width / 2;
+        const nextDistance = Math.abs(cardCenter - trackCenter);
+        if (nextDistance < distance) {
+          distance = nextDistance;
+          closest = cardIndex;
+        }
+      });
+      return closest;
+    }
+
+    function updateUi() {
+      count.textContent = index + 1 + ' / ' + cards.length;
+      prev.disabled = index === 0;
+      next.disabled = index === cards.length - 1;
+    }
+
+    function goTo(nextIndex) {
+      index = Math.max(0, Math.min(cards.length - 1, nextIndex));
+      track.scrollTo({ left: targetLeft(cards[index]), behavior: 'smooth' });
+      updateUi();
+    }
+
+    prev.addEventListener('click', function () {
+      goTo(index - 1);
+    });
+    next.addEventListener('click', function () {
+      goTo(index + 1);
+    });
+    track.addEventListener(
+      'scroll',
+      function () {
+        index = nearestIndex();
+        updateUi();
+      },
+      { passive: true },
+    );
+
+    updateUi();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initServiceCarousel);
+  } else {
+    initServiceCarousel();
+  }
+</script>

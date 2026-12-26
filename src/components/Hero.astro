@@ -4,45 +4,78 @@ import { site } from '../data/site';
 const { hero } = site.home;
 ---
 
-<section class="pt-28 pb-16 bg-cream paper-grid">
-  <div class="container mx-auto px-6">
-    <div class="grid lg:grid-cols-[1.05fr_0.95fr] gap-12 items-center max-w-6xl mx-auto">
-      <div>
-        <div class="inline-flex items-center px-4 py-2 bg-gold text-white rounded-full text-sm font-medium mb-8">
-          {hero.eyebrow}
-        </div>
+<section class="relative min-h-screen overflow-hidden bg-primary">
+  <img
+    src={hero.image.src}
+    alt={hero.image.alt}
+    class="absolute inset-0 h-full w-full object-cover"
+  />
+  <video
+    id="hero-video"
+    class="absolute inset-0 h-full w-full object-cover"
+    autoplay
+    muted
+    loop
+    playsinline
+    preload="metadata"
+    poster={hero.image.src}
+    aria-hidden="true"
+  >
+    <source src={hero.video.src} type={hero.video.type} />
+  </video>
+  <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/35 to-black/25"></div>
 
-        <h1 class="text-5xl md:text-6xl font-bold text-primary mb-8 leading-tight">
-          <span class="block">{hero.title}</span>
-          <span class="block text-gold">{hero.titleAccent}</span>
-        </h1>
-
-        <p class="text-xl text-muted mb-10 leading-relaxed">
-          {hero.subtitle}
-        </p>
-
-        <div class="flex flex-col sm:flex-row gap-4">
-          <a href={site.cta.heroPrimary.href} class="bg-primary text-white px-8 py-4 rounded-full font-semibold hover:bg-black transition-all duration-300 text-center">
-            {site.cta.heroPrimary.label}
-          </a>
-          <a href={site.cta.heroSecondary.href} class="border border-primary/15 text-primary px-8 py-4 rounded-full font-semibold hover:border-gold hover:text-gold transition-all duration-300 text-center">
-            {site.cta.heroSecondary.label}
-          </a>
-        </div>
-      </div>
-
-      <div class="relative">
-        <img
-          src={hero.image.src}
-          alt={hero.image.alt}
-          class="w-full h-[420px] object-cover rounded-[28px] shadow-sm"
-        />
-        <img
-          src={hero.sideImage.src}
-          alt={hero.sideImage.alt}
-          class="hidden md:block absolute -bottom-8 -left-8 w-40 h-28 object-cover rounded-2xl border-4 border-cream shadow-md"
-        />
-      </div>
+  <div class="relative mx-auto flex min-h-screen max-w-7xl flex-col justify-end px-6 pb-16 pt-32 md:px-10 md:pb-20">
+    <p class="mb-6 text-sm font-medium tracking-[0.18em] text-white/80">{hero.eyebrow}</p>
+    <h1 class="display-title max-w-5xl text-4xl font-semibold leading-[1.08] text-white sm:text-5xl md:text-7xl lg:text-8xl">
+      <span class="block">{hero.title}</span>
+      <span class="block">{hero.titleAccent}</span>
+    </h1>
+    <p class="mt-8 max-w-2xl text-lg leading-relaxed text-white/85 md:text-xl">
+      <span class="block">{hero.subtitle}</span>
+      <span class="mt-2 block">{hero.subtitleAccent}</span>
+    </p>
+    <div class="mt-10 flex flex-col gap-3 sm:flex-row">
+      <a href={site.cta.heroPrimary.href} class="inline-flex items-center justify-center rounded-full bg-gold px-7 py-3.5 font-semibold text-white hover:bg-accent">
+        {site.cta.heroPrimary.label}
+      </a>
+      <a href={site.cta.heroSecondary.href} class="inline-flex items-center justify-center rounded-full border border-white/40 px-7 py-3.5 font-semibold text-white hover:bg-white/10">
+        {site.cta.heroSecondary.label}
+      </a>
     </div>
+    <a href="#statement" class="mt-12 inline-flex h-10 w-10 items-center justify-center text-white/80" aria-label="向下捲動">
+      <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 5v14M6 13l6 6 6-6"></path>
+      </svg>
+    </a>
   </div>
 </section>
+
+<script>
+  const video = document.getElementById('hero-video');
+  if (video) {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const syncPlayback = () => {
+      if (reduceMotion.matches) {
+        video.pause();
+        video.removeAttribute('autoplay');
+        video.classList.add('hidden');
+      } else {
+        video.classList.remove('hidden');
+        video.play().catch(function () {
+          video.classList.add('hidden');
+        });
+      }
+    };
+    syncPlayback();
+    reduceMotion.addEventListener('change', syncPlayback);
+  }
+</script>
+
+<style>
+  @media (prefers-reduced-motion: reduce) {
+    #hero-video {
+      display: none;
+    }
+  }
+</style>
