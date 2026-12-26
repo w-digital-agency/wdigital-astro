@@ -1,0 +1,35 @@
+---
+import { site } from '../data/site';
+
+const { readiness } = site.home;
+---
+
+<section id="readiness" class="py-24 bg-cream">
+  <div class="container mx-auto px-6">
+    <div class="text-center mb-16 max-w-3xl mx-auto">
+      <div class="inline-flex items-center px-4 py-2 bg-gold text-white rounded-full text-sm font-medium mb-6">
+        {readiness.eyebrow}
+      </div>
+      <h2 class="text-4xl md:text-5xl font-bold text-primary mb-6">{readiness.title}</h2>
+      <p class="text-xl text-muted">{readiness.subtitle}</p>
+    </div>
+
+    <div class="max-w-6xl mx-auto mb-10">
+      <img
+        src={readiness.image.src}
+        alt={readiness.image.alt}
+        class="w-full h-64 md:h-80 object-cover rounded-[28px]"
+      />
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+      {readiness.steps.map((step, index) => (
+        <div class="p-8 rounded-[28px] bg-white border border-line">
+          <p class="text-gold font-semibold mb-4">0{index + 1}</p>
+          <h3 class="text-2xl font-bold text-primary mb-3">{step.title}</h3>
+          <p class="text-muted leading-relaxed">{step.detail}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

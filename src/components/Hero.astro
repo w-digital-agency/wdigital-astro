@@ -1,41 +1,46 @@
-<section class="pt-32 pb-20 bg-gradient-to-b from-gray-50 to-white">
+---
+import { site } from '../data/site';
+
+const { hero } = site.home;
+---
+
+<section class="pt-28 pb-16 bg-cream paper-grid">
   <div class="container mx-auto px-6">
-    <div class="max-w-4xl mx-auto text-center">
-      <div class="inline-flex items-center px-4 py-2 bg-blue-50 text-blue-700 rounded-full text-sm font-medium mb-8">
-        <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
-          <path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd"></path>
-        </svg>
-        AI-Powered Business Transformation
+    <div class="grid lg:grid-cols-[1.05fr_0.95fr] gap-12 items-center max-w-6xl mx-auto">
+      <div>
+        <div class="inline-flex items-center px-4 py-2 bg-gold text-white rounded-full text-sm font-medium mb-8">
+          {hero.eyebrow}
+        </div>
+
+        <h1 class="text-5xl md:text-6xl font-bold text-primary mb-8 leading-tight">
+          <span class="block">{hero.title}</span>
+          <span class="block text-gold">{hero.titleAccent}</span>
+        </h1>
+
+        <p class="text-xl text-muted mb-10 leading-relaxed">
+          {hero.subtitle}
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-4">
+          <a href={site.cta.heroPrimary.href} class="bg-primary text-white px-8 py-4 rounded-full font-semibold hover:bg-black transition-all duration-300 text-center">
+            {site.cta.heroPrimary.label}
+          </a>
+          <a href={site.cta.heroSecondary.href} class="border border-primary/15 text-primary px-8 py-4 rounded-full font-semibold hover:border-gold hover:text-gold transition-all duration-300 text-center">
+            {site.cta.heroSecondary.label}
+          </a>
+        </div>
       </div>
-      
-      <h1 class="text-5xl md:text-7xl font-bold text-primary mb-8 leading-tight">
-        AI-Powered Growth.
-        <span class="bg-gradient-to-r from-blue-600 to-cyan-500 bg-clip-text text-transparent">
-          4X Performance.
-        </span>
-      </h1>
-      
-      <p class="text-xl md:text-2xl text-gray-600 mb-12 max-w-3xl mx-auto leading-relaxed">
-        Transform your business with intelligent automation and expert digital strategies that deliver measurable results.
-      </p>
-      
-      <div class="flex flex-col sm:flex-row gap-4 justify-center mb-16">
-        <a href="#contact" class="bg-primary text-white px-8 py-4 rounded-full font-semibold hover:bg-gray-800 transition-all duration-300 shadow-lg hover:shadow-xl">
-          Get Free Consultation
-        </a>
-        <a href="#services" class="border-2 border-gray-200 text-gray-700 px-8 py-4 rounded-full font-semibold hover:border-primary hover:text-primary transition-all duration-300">
-          Explore Services
-        </a>
-      </div>
-    </div>
-    
-    <div class="max-w-6xl mx-auto">
+
       <div class="relative">
-        <div class="absolute inset-0 bg-gradient-to-r from-blue-500/20 to-cyan-500/20 rounded-3xl blur-3xl"></div>
-        <img 
-          src="https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg?auto=compress&cs=tinysrgb&w=1200" 
-          alt="Digital workflow automation" 
-          class="relative w-full rounded-3xl shadow-2xl border border-gray-200"
+        <img
+          src={hero.image.src}
+          alt={hero.image.alt}
+          class="w-full h-[420px] object-cover rounded-[28px] shadow-sm"
+        />
+        <img
+          src={hero.sideImage.src}
+          alt={hero.sideImage.alt}
+          class="hidden md:block absolute -bottom-8 -left-8 w-40 h-28 object-cover rounded-2xl border-4 border-cream shadow-md"
         />
       </div>
     </div>

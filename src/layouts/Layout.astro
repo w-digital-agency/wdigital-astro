@@ -1,6 +1,7 @@
 ---
 import SEO from '../components/SEO.astro';
 import Analytics from '../components/Analytics.astro';
+import { site } from '../data/site';
 
 interface Props {
   title: string;
@@ -10,38 +11,36 @@ interface Props {
   structuredData?: object;
 }
 
-const { 
-  title, 
-  description = "Transform your business with AI-powered solutions, automation, and expert digital marketing strategies. Get free consultation today.",
+const {
+  title,
+  description = site.seo.defaultDescription,
   keywords,
   image,
-  structuredData 
+  structuredData
 } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={site.brand.locale}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/png" href="https://wdigital.s3.ap-southeast-1.amazonaws.com/images/W-Digital-favicon-6464.png" />
+    <link rel="icon" type="image/png" href={site.brand.favicon} />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    
-    <!-- SEO Component with enhanced meta tags -->
-    <SEO 
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <SEO
       title={title}
       description={description}
       keywords={keywords}
       image={image}
       structuredData={structuredData}
     />
-    
-    <!-- Google Analytics -->
+
     <Analytics />
   </head>
-  <body class="bg-white text-gray-900 antialiased">
+  <body class="bg-cream text-primary antialiased">
     <slot />
   </body>
 </html>
@@ -50,8 +49,11 @@ const {
   html {
     scroll-behavior: smooth;
   }
-  
-  body {
-    font-feature-settings: 'rlig' 1, 'calt' 1;
+
+  .paper-grid {
+    background-image:
+      linear-gradient(rgba(180, 140, 40, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(180, 140, 40, 0.05) 1px, transparent 1px);
+    background-size: 28px 28px;
   }
 </style>

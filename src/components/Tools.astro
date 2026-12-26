@@ -1,0 +1,47 @@
+---
+import { site } from '../data/site';
+
+const { tools, partners } = site.home;
+---
+
+<section id="tools" class="py-24 bg-white">
+  <div class="container mx-auto px-6">
+    <div class="text-center mb-16 max-w-3xl mx-auto">
+      <div class="inline-flex items-center px-4 py-2 bg-gold text-white rounded-full text-sm font-medium mb-6">
+        {tools.eyebrow}
+      </div>
+      <h2 class="text-4xl md:text-5xl font-bold text-primary mb-6">{tools.title}</h2>
+      <p class="text-xl text-muted">{tools.subtitle}</p>
+    </div>
+
+    <div class="max-w-6xl mx-auto mb-10">
+      <img
+        src={tools.image.src}
+        alt={tools.image.alt}
+        class="w-full h-64 md:h-80 object-cover rounded-[28px]"
+      />
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto mb-20">
+      {tools.items.map((tool) => (
+        <div class="p-6 rounded-[24px] border border-line bg-cream/50">
+          <h3 class="text-xl font-bold text-primary mb-2">{tool.name}</h3>
+          <p class="text-muted">{tool.detail}</p>
+        </div>
+      ))}
+    </div>
+
+    <div class="max-w-5xl mx-auto text-center">
+      <div class="inline-flex items-center px-4 py-2 bg-gold text-white rounded-full text-sm font-medium mb-6">
+        {partners.eyebrow}
+      </div>
+      <h3 class="text-3xl font-bold text-primary mb-4">{partners.title}</h3>
+      <p class="text-lg text-muted mb-8">{partners.subtitle}</p>
+      <div class="flex flex-wrap justify-center gap-3">
+        {partners.items.map((item) => (
+          <span class="px-5 py-2 rounded-full border border-line bg-white text-primary font-medium">{item}</span>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
