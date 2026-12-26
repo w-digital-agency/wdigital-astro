@@ -1,15 +1,7 @@
 ---
 import { site } from '../data/site';
 
-const { tools, partners } = site.home;
-const toolImages = [
-  site.home.hero.image,
-  site.services[3].image,
-  site.services[2].image,
-  site.home.readiness.image,
-  site.home.fde.image,
-  site.services[0].image,
-];
+const { tools } = site.home;
 ---
 
 <section id="tools" class="bg-white px-6 py-24 md:py-32">
@@ -23,27 +15,14 @@ const toolImages = [
   </div>
 
   <div class="mx-auto mt-16 grid max-w-6xl gap-8 md:grid-cols-2 lg:grid-cols-3">
-    {tools.items.map((tool, index) => (
-      <article>
-        <img
-          src={toolImages[index].src}
-          alt={toolImages[index].alt}
-          class="h-52 w-full rounded-[24px] object-cover"
-        />
-        <h3 class="mt-5 text-2xl font-semibold text-primary">{tool.name}</h3>
+    {tools.items.map((tool) => (
+      <article class="rounded-[28px] border border-line bg-cream p-8">
+        <div class="flex h-20 w-20 items-center justify-center rounded-[22px] bg-white">
+          <img src={tool.icon.src} alt={tool.icon.alt} class="h-12 w-12 object-contain" />
+        </div>
+        <h3 class="mt-6 text-2xl font-semibold text-primary">{tool.name}</h3>
         <p class="mt-2 text-muted">{tool.detail}</p>
       </article>
     ))}
-  </div>
-
-  <div class="mx-auto mt-24 max-w-4xl text-center">
-    <p class="mb-4 text-xs font-semibold tracking-[0.22em] text-muted">{partners.eyebrow}</p>
-    <h3 class="display-title text-3xl font-semibold text-primary md:text-5xl">{partners.title}</h3>
-    <p class="mx-auto mt-5 max-w-2xl text-muted">{partners.subtitle}</p>
-    <div class="mt-8 flex flex-wrap justify-center gap-3">
-      {partners.items.map((item) => (
-        <span class="rounded-full border border-line bg-cream px-5 py-2 font-medium text-primary">{item}</span>
-      ))}
-    </div>
   </div>
 </section>

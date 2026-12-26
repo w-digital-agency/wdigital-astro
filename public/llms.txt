@@ -17,5 +17,5 @@
 
 - Draft changes in a pull request.
 - Do not treat a preview deploy as production approval.
-- Keep copy in Traditional Chinese.
+- Keep copy in Traditional Chinese written style (書面語).
 - Do not invent prices, testimonials, or official partnership claims.

@@ -19,7 +19,8 @@ const { hero } = site.home;
       <span class="block">{hero.titleAccent}</span>
     </h1>
     <p class="mt-8 max-w-2xl text-lg leading-relaxed text-white/85 md:text-xl">
-      {hero.subtitle}
+      <span class="block">{hero.subtitle}</span>
+      <span class="mt-2 block">{hero.subtitleAccent}</span>
     </p>
     <div class="mt-10 flex flex-col gap-3 sm:flex-row">
       <a href={site.cta.heroPrimary.href} class="inline-flex items-center justify-center rounded-full bg-gold px-7 py-3.5 font-semibold text-white hover:bg-accent">

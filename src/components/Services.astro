@@ -35,15 +35,29 @@ import { site } from '../data/site';
     </div>
 
     <div class="mt-8 flex items-center justify-center gap-4">
-      <button id="service-prev" class="flex h-11 w-11 items-center justify-center rounded-full border border-line text-primary hover:border-gold" aria-label="上一個場景">‹</button>
+      <button
+        id="service-prev"
+        type="button"
+        class="flex h-11 w-11 items-center justify-center rounded-full border border-line text-primary hover:border-gold disabled:cursor-not-allowed disabled:opacity-40"
+        aria-label={site.home.services.prevLabel}
+      >
+        ‹
+      </button>
       <p id="service-count" class="min-w-[4.5rem] text-center text-sm text-muted">1 / {site.services.length}</p>
-      <button id="service-next" class="flex h-11 w-11 items-center justify-center rounded-full border border-line text-primary hover:border-gold" aria-label="下一個場景">›</button>
+      <button
+        id="service-next"
+        type="button"
+        class="flex h-11 w-11 items-center justify-center rounded-full border border-line text-primary hover:border-gold disabled:cursor-not-allowed disabled:opacity-40"
+        aria-label={site.home.services.nextLabel}
+      >
+        ›
+      </button>
     </div>
   </div>
 </section>
 
 <script>
-  document.addEventListener('DOMContentLoaded', function () {
+  function initServiceCarousel() {
     const track = document.getElementById('service-track');
     const prev = document.getElementById('service-prev');
     const next = document.getElementById('service-next');
@@ -51,38 +65,66 @@ import { site } from '../data/site';
     if (!track || !prev || !next || !count) return;
 
     const cards = Array.from(track.querySelectorAll('article'));
+    if (cards.length === 0) return;
 
-    function currentIndex() {
-      const trackLeft = track.getBoundingClientRect().left + 24;
+    let index = 0;
+
+    function targetLeft(card) {
+      const trackRect = track.getBoundingClientRect();
+      const cardRect = card.getBoundingClientRect();
+      return track.scrollLeft + (cardRect.left - trackRect.left) - (trackRect.width - cardRect.width) / 2;
+    }
+
+    function nearestIndex() {
+      const trackBox = track.getBoundingClientRect();
+      const trackCenter = trackBox.left + trackBox.width / 2;
       let closest = 0;
       let distance = Number.POSITIVE_INFINITY;
-      cards.forEach(function (card, index) {
-        const nextDistance = Math.abs(card.getBoundingClientRect().left - trackLeft);
+      cards.forEach(function (card, cardIndex) {
+        const cardBox = card.getBoundingClientRect();
+        const cardCenter = cardBox.left + cardBox.width / 2;
+        const nextDistance = Math.abs(cardCenter - trackCenter);
         if (nextDistance < distance) {
           distance = nextDistance;
-          closest = index;
+          closest = cardIndex;
         }
       });
       return closest;
     }
 
-    function updateCount() {
-      count.textContent = currentIndex() + 1 + ' / ' + cards.length;
+    function updateUi() {
+      count.textContent = index + 1 + ' / ' + cards.length;
+      prev.disabled = index === 0;
+      next.disabled = index === cards.length - 1;
     }
 
-    function scrollToIndex(index) {
-      const card = cards[index];
-      if (!card) return;
-      card.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    function goTo(nextIndex) {
+      index = Math.max(0, Math.min(cards.length - 1, nextIndex));
+      track.scrollTo({ left: targetLeft(cards[index]), behavior: 'smooth' });
+      updateUi();
     }
 
     prev.addEventListener('click', function () {
-      scrollToIndex(Math.max(0, currentIndex() - 1));
+      goTo(index - 1);
     });
     next.addEventListener('click', function () {
-      scrollToIndex(Math.min(cards.length - 1, currentIndex() + 1));
+      goTo(index + 1);
     });
-    track.addEventListener('scroll', updateCount, { passive: true });
-    updateCount();
-  });
+    track.addEventListener(
+      'scroll',
+      function () {
+        index = nearestIndex();
+        updateUi();
+      },
+      { passive: true },
+    );
+
+    updateUi();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initServiceCarousel);
+  } else {
+    initServiceCarousel();
+  }
 </script>

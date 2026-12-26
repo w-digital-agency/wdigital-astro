@@ -33,7 +33,7 @@ Grok Bot and other agents control the site by changing this repo, opening a pull
 
 ## Guardrails
 
-- Keep the site in Traditional Chinese.
+- Keep the site in Traditional Chinese written style (書面語), not colloquial Cantonese.
 - Keep the cream, black, and gold visual system unless the owner asks to change it.
 - The public layout follows a photo-led editorial format: full-bleed hero, large headlines, and scene photography. Do not copy another brand's logo, colours, or copyrighted images.
 - Keep Formspree, analytics IDs, and deployment config unless the owner asks to change them.
