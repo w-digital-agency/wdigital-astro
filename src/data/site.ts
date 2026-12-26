@@ -178,9 +178,9 @@ export const site = {
         '在諮詢過程中，我們會逐步把合適的企業化工具引入你公司內部。以下是我們會一同評估的方向。',
       items: [
         {
-          name: 'Grok',
+          name: 'Grok Bot',
           detail: '策略、行政與日常跟進',
-          icon: { src: '/images/agents/grok.svg', alt: 'Grok 圖示' },
+          icon: { src: '/images/agents/grok.svg', alt: 'Grok Bot 圖示' },
         },
         {
           name: 'Muse',
@@ -193,19 +193,19 @@ export const site = {
           icon: { src: '/images/agents/manus.svg', alt: 'Manus 圖示' },
         },
         {
-          name: 'RAG',
-          detail: '以你公司自身的資料回答與跟進',
-          icon: { src: '/images/agents/rag.svg', alt: 'RAG 圖示' },
-        },
-        {
-          name: 'Cot',
-          detail: '按步驟拆解並執行工作',
-          icon: { src: '/images/agents/cot.svg', alt: 'Cot 圖示' },
-        },
-        {
           name: '豆包工作',
           detail: '中文場景與企業日常協作',
           icon: { src: '/images/agents/doubao.png', alt: '豆包工作圖示' },
+        },
+        {
+          name: 'WorkBuddy',
+          detail: '使用中國市場場景接合大中華地區',
+          icon: { src: '/images/agents/workbuddy.svg', alt: 'WorkBuddy 圖示' },
+        },
+        {
+          name: 'Gemini',
+          detail: '使用 Google Gemini 處理日常公司要務',
+          icon: { src: '/images/agents/gemini.svg', alt: 'Gemini Agent 圖示' },
         },
       ],
     },
@@ -316,12 +316,12 @@ export const site = {
       localNote: '我們立足香港，服務對象主要是本地中小企。',
     },
     techPartners: [
-      { name: 'Grok', description: '策略、行政與日常跟進。', icon: { src: '/images/agents/grok.svg', alt: 'Grok 圖示' } },
+      { name: 'Grok Bot', description: '策略、行政與日常跟進。', icon: { src: '/images/agents/grok.svg', alt: 'Grok Bot 圖示' } },
       { name: 'Muse', description: '社交媒體內容與跨平台跟進。', icon: { src: '/images/agents/muse.svg', alt: 'Muse 圖示' } },
       { name: 'Manus', description: '較完整的代理工作流。', icon: { src: '/images/agents/manus.svg', alt: 'Manus 圖示' } },
-      { name: 'RAG', description: '以公司自身的資料回答與跟進。', icon: { src: '/images/agents/rag.svg', alt: 'RAG 圖示' } },
-      { name: 'Cot', description: '按步驟拆解並執行工作。', icon: { src: '/images/agents/cot.svg', alt: 'Cot 圖示' } },
-      { name: '豆包工作', description: '中文場景與企業日常工作。', icon: { src: '/images/agents/doubao.png', alt: '豆包工作圖示' } },
+      { name: '豆包工作', description: '中文場景與企業日常協作。', icon: { src: '/images/agents/doubao.png', alt: '豆包工作圖示' } },
+      { name: 'WorkBuddy', description: '使用中國市場場景接合大中華地區。', icon: { src: '/images/agents/workbuddy.svg', alt: 'WorkBuddy 圖示' } },
+      { name: 'Gemini', description: '使用 Google Gemini 處理日常公司要務。', icon: { src: '/images/agents/gemini.svg', alt: 'Gemini Agent 圖示' } },
     ],
     localPartners: [
       { name: '香港中小企', tone: 'bg-gold' },
