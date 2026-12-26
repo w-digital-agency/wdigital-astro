@@ -97,6 +97,14 @@ export const site = {
       titleAccent: '用進你盤生意。',
       subtitle:
         'W Digital 以外聘顧問角色，幫香港中小企揀工具、執資料、把 AI 助手放進日常營運。AI 做跟進，人做決定。',
+      image: {
+        src: '/images/hero-shop.jpg',
+        alt: '小店同事在櫃位處理日常生意',
+      },
+      sideImage: {
+        src: '/images/hk-street.jpg',
+        alt: '香港城市夜景',
+      },
     },
     services: {
       eyebrow: '香港最常見的四個場景',
@@ -127,12 +135,20 @@ export const site = {
           ],
         },
       ],
+      image: {
+        src: '/images/consult.jpg',
+        alt: '團隊圍住枱面一齊睇流程同資料',
+      },
     },
     tools: {
       eyebrow: '工具唔使一次過買晒',
       title: '按你公司情況，揀合適的 AI Agent',
       subtitle:
         '諮詢過程中，我們會慢慢把合適的企業化工具放進你公司內部。以下是我們會一齊評估的方向。',
+      image: {
+        src: '/images/hero-shop.jpg',
+        alt: '小店日常營運的真實工作場面',
+      },
       items: [
         { name: 'Grok', detail: '策略、行政同日常跟進' },
         { name: 'Muse', detail: '社交媒體內容同跨平台跟進' },
@@ -159,6 +175,10 @@ export const site = {
         { title: '執好可用的資料', detail: '把分散資料整理成 AI 用得著的格式。' },
         { title: '揀工具同落地', detail: '按場景放入合適 Agent，並保留人工批核。' },
       ],
+      image: {
+        src: '/images/desk-papers.jpg',
+        alt: '同事在文件上整理公司資料',
+      },
     },
     contact: {
       eyebrow: '傾吓你公司而家點做',
@@ -215,6 +235,10 @@ export const site = {
       title: '我們做的事',
       body: '好多中小企已經聽過 AI，但未有完整的企業級 Agent，內部資料亦未準備好。我們的角色是顧問同外聘 FDE：先睇流程，再執資料，然後把合適工具放進公司。',
       points: ['AI 做跟進，人做決定', '由一個場景開始', '工具按公司情況選擇'],
+      image: {
+        src: '/images/hk-street.jpg',
+        alt: '香港城市景觀',
+      },
     },
     statsIntro: {
       title: '點解用外聘顧問',
@@ -255,6 +279,10 @@ export const site = {
       description:
         '把 WhatsApp 同其他即時通訊接入 AI Agent，協助處理常見查詢、跟進同分流。重要個案仍然交返同事決定。',
       icon: 'chat',
+      image: {
+        src: '/images/service-whatsapp.jpg',
+        alt: '手機放在枱面，準備處理客人訊息',
+      },
     },
     {
       id: 'ecommerce-agent',
@@ -262,6 +290,10 @@ export const site = {
       description:
         '協助網店處理產品資料、訂單跟進、客服同日常營運，減少重複人手工作。',
       icon: 'cart',
+      image: {
+        src: '/images/service-ecommerce.jpg',
+        alt: '店員在小店櫃位處理付款',
+      },
     },
     {
       id: 'lead-search',
@@ -269,6 +301,10 @@ export const site = {
       description:
         '用 AI Agent 協助整理潛在客戶資料、跟進名單同下一步行動，方便你決定先接觸邊個。',
       icon: 'search',
+      image: {
+        src: '/images/service-leads.jpg',
+        alt: '同事在枱面整理客戶名單同筆記',
+      },
     },
     {
       id: 'social-content',
@@ -276,6 +312,10 @@ export const site = {
       description:
         '用 AI Agent 協助起草、整理同管理不同平台的內容。發布前仍然由你批核。',
       icon: 'content',
+      image: {
+        src: '/images/service-social.jpg',
+        alt: '同事用手機整理社交媒體內容',
+      },
     },
   ],
 

@@ -14,6 +14,14 @@ const { fde } = site.home;
       <p class="text-xl text-muted">{fde.subtitle}</p>
     </div>
 
+    <div class="max-w-5xl mx-auto mb-10">
+      <img
+        src={fde.image.src}
+        alt={fde.image.alt}
+        class="w-full h-64 md:h-80 object-cover rounded-[28px]"
+      />
+    </div>
+
     <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
       {fde.columns.map((column, index) => (
         <div class={`p-8 rounded-[28px] border ${index === 1 ? 'bg-primary text-white border-primary' : 'bg-white border-line'}`}>

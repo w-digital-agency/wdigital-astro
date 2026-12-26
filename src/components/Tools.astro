@@ -14,6 +14,14 @@ const { tools, partners } = site.home;
       <p class="text-xl text-muted">{tools.subtitle}</p>
     </div>
 
+    <div class="max-w-6xl mx-auto mb-10">
+      <img
+        src={tools.image.src}
+        alt={tools.image.alt}
+        class="w-full h-64 md:h-80 object-cover rounded-[28px]"
+      />
+    </div>
+
     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto mb-20">
       {tools.items.map((tool) => (
         <div class="p-6 rounded-[24px] border border-line bg-cream/50">

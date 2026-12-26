@@ -16,7 +16,7 @@ const { about } = site;
 >
   <Header />
   <main>
-    <section class="pt-32 pb-16 bg-cream">
+    <section class="pt-32 pb-16 bg-cream paper-grid">
       <div class="container mx-auto px-6">
         <div class="max-w-4xl mx-auto text-center">
           <div class="inline-flex items-center px-4 py-2 bg-gold text-white rounded-full text-sm font-medium mb-8">
@@ -47,6 +47,11 @@ const { about } = site;
             ))}
           </div>
         </div>
+        <img
+          src={about.mission.image.src}
+          alt={about.mission.image.alt}
+          class="mt-12 w-full h-[28rem] object-cover object-center rounded-[28px]"
+        />
       </div>
     </section>
 

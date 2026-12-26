@@ -14,6 +14,14 @@ const { readiness } = site.home;
       <p class="text-xl text-muted">{readiness.subtitle}</p>
     </div>
 
+    <div class="max-w-6xl mx-auto mb-10">
+      <img
+        src={readiness.image.src}
+        alt={readiness.image.alt}
+        class="w-full h-64 md:h-80 object-cover rounded-[28px]"
+      />
+    </div>
+
     <div class="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto">
       {readiness.steps.map((step, index) => (
         <div class="p-8 rounded-[28px] bg-white border border-line">
