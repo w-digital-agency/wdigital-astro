@@ -2,46 +2,48 @@
 import { site } from '../data/site';
 
 const { tools, partners } = site.home;
+const toolImages = [
+  site.home.hero.image,
+  site.services[3].image,
+  site.services[2].image,
+  site.home.readiness.image,
+  site.home.fde.image,
+  site.services[0].image,
+];
 ---
 
-<section id="tools" class="py-24 bg-white">
-  <div class="container mx-auto px-6">
-    <div class="text-center mb-16 max-w-3xl mx-auto">
-      <div class="inline-flex items-center px-4 py-2 bg-gold text-white rounded-full text-sm font-medium mb-6">
-        {tools.eyebrow}
-      </div>
-      <h2 class="text-4xl md:text-5xl font-bold text-primary mb-6">{tools.title}</h2>
-      <p class="text-xl text-muted">{tools.subtitle}</p>
-    </div>
+<section id="tools" class="bg-white px-6 py-24 md:py-32">
+  <div class="mx-auto max-w-4xl text-center">
+    <p class="mb-5 text-xs font-semibold tracking-[0.22em] text-muted">{tools.eyebrow}</p>
+    <h2 class="display-title text-4xl font-semibold leading-tight text-primary md:text-6xl">
+      <span class="block">{tools.title}</span>
+      <span class="block">{tools.titleAccent}</span>
+    </h2>
+    <p class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted">{tools.subtitle}</p>
+  </div>
 
-    <div class="max-w-6xl mx-auto mb-10">
-      <img
-        src={tools.image.src}
-        alt={tools.image.alt}
-        class="w-full h-64 md:h-80 object-cover rounded-[28px]"
-      />
-    </div>
+  <div class="mx-auto mt-16 grid max-w-6xl gap-8 md:grid-cols-2 lg:grid-cols-3">
+    {tools.items.map((tool, index) => (
+      <article>
+        <img
+          src={toolImages[index].src}
+          alt={toolImages[index].alt}
+          class="h-52 w-full rounded-[24px] object-cover"
+        />
+        <h3 class="mt-5 text-2xl font-semibold text-primary">{tool.name}</h3>
+        <p class="mt-2 text-muted">{tool.detail}</p>
+      </article>
+    ))}
+  </div>
 
-    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto mb-20">
-      {tools.items.map((tool) => (
-        <div class="p-6 rounded-[24px] border border-line bg-cream/50">
-          <h3 class="text-xl font-bold text-primary mb-2">{tool.name}</h3>
-          <p class="text-muted">{tool.detail}</p>
-        </div>
+  <div class="mx-auto mt-24 max-w-4xl text-center">
+    <p class="mb-4 text-xs font-semibold tracking-[0.22em] text-muted">{partners.eyebrow}</p>
+    <h3 class="display-title text-3xl font-semibold text-primary md:text-5xl">{partners.title}</h3>
+    <p class="mx-auto mt-5 max-w-2xl text-muted">{partners.subtitle}</p>
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      {partners.items.map((item) => (
+        <span class="rounded-full border border-line bg-cream px-5 py-2 font-medium text-primary">{item}</span>
       ))}
-    </div>
-
-    <div class="max-w-5xl mx-auto text-center">
-      <div class="inline-flex items-center px-4 py-2 bg-gold text-white rounded-full text-sm font-medium mb-6">
-        {partners.eyebrow}
-      </div>
-      <h3 class="text-3xl font-bold text-primary mb-4">{partners.title}</h3>
-      <p class="text-lg text-muted mb-8">{partners.subtitle}</p>
-      <div class="flex flex-wrap justify-center gap-3">
-        {partners.items.map((item) => (
-          <span class="px-5 py-2 rounded-full border border-line bg-white text-primary font-medium">{item}</span>
-        ))}
-      </div>
     </div>
   </div>
 </section>

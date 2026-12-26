@@ -98,23 +98,47 @@ export const site = {
       subtitle:
         'W Digital 以外聘顧問角色，幫香港中小企揀工具、執資料、把 AI 助手放進日常營運。AI 做跟進，人做決定。',
       image: {
-        src: '/images/hero-shop.jpg',
-        alt: '小店同事在櫃位處理日常生意',
-      },
-      sideImage: {
         src: '/images/hk-street.jpg',
-        alt: '香港城市夜景',
+        alt: '香港維港夜景',
       },
+    },
+    statement: {
+      title: 'AI 顧問應該做的，',
+      titleAccent: '不只是賣工具。',
+      actions: [
+        {
+          title: '睇四個場景',
+          detail: '由 WhatsApp 客服、電商、搵客同社交媒體內容開始，對準香港中小企最常見的工作。',
+          href: '#services',
+          cta: '睇場景',
+        },
+        {
+          title: '外聘 FDE 顧問',
+          detail: '自己請企業級 FDE 成本通常好高。我們按你公司實際流程逐步落地，收費會相宜好多。',
+          href: '#fde',
+          cta: '了解比較',
+        },
+        {
+          title: '預約諮詢',
+          detail: '先講你而家點做生意。資料未準備好，都可以先由顧問開始。',
+          href: '#contact',
+          cta: '開始傾',
+        },
+      ],
     },
     services: {
       eyebrow: '香港最常見的四個場景',
-      title: '先由呢四樣開始',
+      title: '先了解你公司每日',
+      titleAccent: '真正在做的工作。',
       subtitle:
-        '多數中小企唔係欠缺工具，而係未有人幫你把 AI Agent 接入每日真正在做的工作。',
+        '多數中小企唔係欠缺工具，而係未有人幫你把 AI Agent 接入每日真正在做的工作。揀一個場景，就可以開始。',
+      cta: '睇呢個場景',
     },
     fde: {
       eyebrow: '外聘 FDE 顧問',
       title: '大企業先請得起的 AI 落地，中小企都可以用',
+      storyTitle: '我們的工作，',
+      storyTitleAccent: '唔會停喺裝好工具。',
       subtitle:
         '自己請一位企業級 FDE，成本通常好高。W Digital 做外聘顧問，按你公司實際流程逐步落地，收費會相宜好多。',
       columns: [
@@ -142,7 +166,8 @@ export const site = {
     },
     tools: {
       eyebrow: '工具唔使一次過買晒',
-      title: '按你公司情況，揀合適的 AI Agent',
+      title: '按你公司情況，',
+      titleAccent: '揀合適的 AI Agent',
       subtitle:
         '諮詢過程中，我們會慢慢把合適的企業化工具放進你公司內部。以下是我們會一齊評估的方向。',
       image: {
@@ -165,9 +190,19 @@ export const site = {
         '視乎項目需要，我們可以透過 WorkBuddy、阿里巴巴、字節跳動同 Manus 相關網絡，尋找更合適的工作夥伴。呢度唔代表官方授權。',
       items: ['WorkBuddy', '阿里巴巴', '字節跳動', 'Manus'],
     },
+    principle: {
+      quote: 'AI 做跟進，人做決定。',
+      label: 'W Digital 的做法',
+      detail: '重要回覆、報價同對外內容，仍然由你批核。',
+      image: {
+        src: '/images/hero-shop.jpg',
+        alt: '小店同事在櫃位處理日常生意',
+      },
+    },
     readiness: {
       eyebrow: '資料準備',
-      title: '好多中小企未有完整的企業級 AI Agent',
+      title: '好多中小企未有完整的',
+      titleAccent: '企業級 AI Agent',
       subtitle:
         '內部資料往往好瑣碎：WhatsApp 對話、Excel、舊客名單、產品資料分開存放。我們先做顧問，幫你執好資料同流程，再決定放入邊個 AI Agent。',
       steps: [
@@ -228,16 +263,20 @@ export const site = {
       eyebrow: '香港 · 中小企',
       title: '做你公司的',
       titleAccent: '外聘 AI 顧問',
-      subtitle:
-        'W Digital 幫香港中小企把 AI Agent 用進真實生意流程。',
+      subtitle: 'W Digital 幫香港中小企',
+      subtitleAccent: '把 AI Agent 用進真實生意流程。',
+      image: {
+        src: '/images/hk-street.jpg',
+        alt: '香港城市景觀',
+      },
     },
     mission: {
       title: '我們做的事',
       body: '好多中小企已經聽過 AI，但未有完整的企業級 Agent，內部資料亦未準備好。我們的角色是顧問同外聘 FDE：先睇流程，再執資料，然後把合適工具放進公司。',
       points: ['AI 做跟進，人做決定', '由一個場景開始', '工具按公司情況選擇'],
       image: {
-        src: '/images/hk-street.jpg',
-        alt: '香港城市景觀',
+        src: '/images/consult.jpg',
+        alt: '團隊圍住枱面一齊睇流程同資料',
       },
     },
     statsIntro: {

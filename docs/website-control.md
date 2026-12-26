@@ -35,5 +35,6 @@ Grok Bot and other agents control the site by changing this repo, opening a pull
 
 - Keep the site in Traditional Chinese.
 - Keep the cream, black, and gold visual system unless the owner asks to change it.
+- The public layout follows a photo-led editorial format: full-bleed hero, large headlines, and scene photography. Do not copy another brand's logo, colours, or copyrighted images.
 - Keep Formspree, analytics IDs, and deployment config unless the owner asks to change them.
 - Do not publish social posts or send email as part of a website update.

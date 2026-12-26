@@ -26,6 +26,7 @@ export default {
       },
       fontFamily: {
         sans: ['Noto Sans TC', 'system-ui', 'sans-serif'],
+        serif: ['Noto Serif TC', 'Noto Sans TC', 'serif'],
       },
       fontSize: {
         'xs': ['0.75rem', { lineHeight: '1rem' }],
