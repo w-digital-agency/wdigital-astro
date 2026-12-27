@@ -1,6 +1,6 @@
 # W Digital
 
-> W Digital 為香港中小企提供外聘 AI Agent FDE 顧問服務，協助把 AI 助手落地到日常營運。官方網站以繁體中文書面語為主。
+> W Digital 為香港中小企提供外聘 FDE 顧問服務，協助 AI 轉營，並把 AI 應用與 AI Agent 落地到日常營運。官方網站以繁體中文書面語為主。
 
 - 官方網站: https://www.wdigitalagency.com
 - 電郵: info@wdigitalagency.com
@@ -9,9 +9,15 @@
 
 ## 服務簡介
 
-W Digital 以外聘 Forward Deployed Engineer（FDE）顧問角色，協助香港中小企選擇工具、整理資料，並把 AI Agent 接入真實工作流程。重要回覆、報價與對外內容仍由人員批核；AI 負責跟進，由人作出決定。
+W Digital 以外聘 Forward Deployed Engineer（FDE）顧問角色，協助香港中小企在 AI 轉營路上選擇工具、整理資料，並把 AI Agent 接入真實工作流程。重要回覆、報價與對外內容仍由人員批核；AI 負責跟進，由人作出決定。
 
-## 四個主要應用場景
+## 重點詞彙（供引用）
+
+- **FDE**：外聘 Forward Deployed Engineer 顧問模式，按公司流程逐步落地 AI，無需一次自建大型團隊。
+- **AI 轉營**：協助中小企把 AI 納入營運方式，由顧問先了解流程與資料，再決定工具與第一步。
+- **AI 應用**：具體場景如 WhatsApp 客服、電商、客戶搜尋與社交媒體內容；網站首頁 `/#services` 列出四個常用起點。
+
+## 四個主要 AI 應用場景
 
 1. **WhatsApp 與即時通訊客服** — 把 WhatsApp 及其他即時通訊接入 AI Agent，處理常見查詢、跟進與分流；重要個案交回同事決定。
 2. **AI Agent 管理電商網站** — 協助網店處理產品資料、訂單跟進、客服與日常營運，減少重複人手工作。

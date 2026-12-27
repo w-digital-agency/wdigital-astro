@@ -1,6 +1,8 @@
 User-agent: *
 Allow: /
 
+# Machine-readable site summary for AI tools: https://www.wdigitalagency.com/llms.txt
+
 # Sitemaps
 Sitemap: https://www.wdigitalagency.com/sitemap.xml
 Sitemap: https://www.wdigitalagency.com/sitemap-index.xml
