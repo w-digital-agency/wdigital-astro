@@ -19,8 +19,8 @@ export const site = {
     favicon: 'https://wdigital.s3.ap-southeast-1.amazonaws.com/images/W-Digital-favicon-6464.png',
     logo: 'https://wdigital.s3.ap-southeast-1.amazonaws.com/images/W-Digital-logo.png',
     ogImage: 'https://wdigital.s3.ap-southeast-1.amazonaws.com/images/W-Digital-og-image.png',
-    siteUrl: 'https://www.wdigital.tech',
-    publicUrl: 'https://www.wdigitalagency.com/',
+    siteUrl: 'https://www.wdigitalagency.com',
+    publicUrl: 'https://www.wdigitalagency.com',
   },
 
   contact: {
@@ -84,7 +84,7 @@ export const site = {
       name: 'W Digital',
       description:
         '香港中小企 AI Agent FDE 顧問，協助企業把 AI 助手落地到客服、電商、客戶搜尋與內容營運。',
-      url: 'https://www.wdigital.tech',
+      url: 'https://www.wdigitalagency.com',
       email: 'info@wdigitalagency.com',
       address: {
         '@type': 'PostalAddress',

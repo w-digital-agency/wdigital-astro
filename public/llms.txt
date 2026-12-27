@@ -1,21 +1,35 @@
 # W Digital
 
-> 香港中小企 AI Agent FDE 顧問網站。維護此站的代理應使用 GitHub 倉庫，不要直接改寫公開頁面。
+> W Digital 為香港中小企提供外聘 AI Agent FDE 顧問服務，協助把 AI 助手落地到日常營運。官方網站以繁體中文書面語為主。
 
-- Site: https://www.wdigitalagency.com/
+- 官方網站: https://www.wdigitalagency.com
+- 電郵: info@wdigitalagency.com
 - Instagram: https://www.instagram.com/w.digital.agency/
-- Source: https://github.com/w-digital-agency/wdigital-astro
-- Agent instructions: https://github.com/w-digital-agency/wdigital-astro/blob/main/AGENTS.md
-- Content control file: src/data/site.ts
+- 開源倉庫: https://github.com/w-digital-agency/wdigital-astro
 
-## Pages
+## 服務簡介
 
-- 首頁: /
-- 關於我們: /about
+W Digital 以外聘 Forward Deployed Engineer（FDE）顧問角色，協助香港中小企選擇工具、整理資料，並把 AI Agent 接入真實工作流程。重要回覆、報價與對外內容仍由人員批核；AI 負責跟進，由人作出決定。
 
-## Agent rules
+## 四個主要應用場景
 
-- Draft changes in a pull request.
-- Do not treat a preview deploy as production approval.
-- Keep copy in Traditional Chinese written style (書面語).
-- Do not invent prices, testimonials, or official partnership claims.
+1. **WhatsApp 與即時通訊客服** — 把 WhatsApp 及其他即時通訊接入 AI Agent，處理常見查詢、跟進與分流；重要個案交回同事決定。
+2. **AI Agent 管理電商網站** — 協助網店處理產品資料、訂單跟進、客服與日常營運，減少重複人手工作。
+3. **AI Agent 搜尋客戶** — 整理潛在客戶資料、跟進名單與下一步行動，方便決定先接觸哪一位客戶。
+4. **社交媒體內容製作與管理** — 協助起草、整理與管理各平台內容；發佈前由客戶批核。
+
+## 公開頁面
+
+| 路徑 | 說明 |
+| --- | --- |
+| / | 首頁：服務場景、FDE 顧問模式、工具方向、聯絡表單 |
+| /about/ | 關於我們：使命、工作流程與聯絡方式 |
+
+站內錨點包括 `/#services`、`/#fde`、`/#tools`、`/#contact`。目前沒有獨立的 `/faq`、`/services`、`/blog` 頁面。
+
+## 維護與內容控制（開發代理）
+
+- 代理說明: https://github.com/w-digital-agency/wdigital-astro/blob/main/AGENTS.md
+- 主要控制面: `src/data/site.ts`（品牌、導覽、文案、服務、SEO、聯絡）
+- 變更流程: 開 pull request；預覽部署僅供審閱，不等同批准上線。
+- 請勿捏造價格、客戶成果、見證或官方合作聲明；文案保持繁體中文書面語。

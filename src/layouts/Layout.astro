@@ -9,6 +9,7 @@ interface Props {
   keywords?: string;
   image?: string;
   structuredData?: object;
+  robots?: string;
 }
 
 const {
@@ -16,7 +17,8 @@ const {
   description = site.seo.defaultDescription,
   keywords,
   image,
-  structuredData
+  structuredData,
+  robots,
 } = Astro.props;
 ---
 
@@ -36,6 +38,7 @@ const {
       keywords={keywords}
       image={image}
       structuredData={structuredData}
+      robots={robots}
     />
 
     <Analytics />
