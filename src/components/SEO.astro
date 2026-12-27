@@ -1,4 +1,6 @@
 ---
+import { site } from '../data/site';
+
 export interface Props {
   title: string;
   description: string;
@@ -15,17 +17,17 @@ export interface Props {
 const {
   title,
   description,
-  keywords = "AI digital marketing, performance marketing, business automation, Hong Kong digital agency, marketing solutions",
-  image = "https://wdigital.s3.ap-southeast-1.amazonaws.com/images/W-Digital-og-image.png",
+  keywords = site.seo.defaultKeywords,
+  image = site.brand.ogImage,
   url = Astro.url.href,
   type = "website",
-  author = "WDigital Agency",
+  author = site.brand.legalName,
   publishedTime,
   modifiedTime,
   structuredData
 } = Astro.props;
 
-const siteName = "WDigital - AI Consultation & Digital Agency";
+const siteName = `${site.brand.name} - ${site.brand.tagline}`;
 const canonicalUrl = url.replace(/\/$/, ''); // Remove trailing slash
 ---
 
@@ -36,7 +38,7 @@ const canonicalUrl = url.replace(/\/$/, ''); // Remove trailing slash
 <meta name="keywords" content={keywords} />
 <meta name="author" content={author} />
 <meta name="robots" content="index, follow" />
-<meta name="language" content="en" />
+<meta name="language" content="zh-HK" />
 <meta name="generator" content={Astro.generator} />
 
 <!-- Canonical URL -->
@@ -49,7 +51,8 @@ const canonicalUrl = url.replace(/\/$/, ''); // Remove trailing slash
 <meta property="og:description" content={description} />
 <meta property="og:image" content={image} />
 <meta property="og:site_name" content={siteName} />
-<meta property="og:locale" content="en_HK" />
+<meta property="og:locale" content={site.brand.ogLocale} />
+<meta property="og:locale:alternate" content="zh_HK" />
 {image && (
   <>
     <meta property="og:image:width" content="1200" />
@@ -66,11 +69,11 @@ const canonicalUrl = url.replace(/\/$/, ''); // Remove trailing slash
 <meta property="twitter:title" content={title} />
 <meta property="twitter:description" content={description} />
 <meta property="twitter:image" content={image} />
-<meta name="twitter:creator" content="@wdigital_hk" />
+<meta name="twitter:creator" content={site.brand.twitter} />
 
 <!-- Additional Meta Tags -->
-<meta name="theme-color" content="#1E40AF" />
-<meta name="msapplication-TileColor" content="#1E40AF" />
+<meta name="theme-color" content={site.brand.themeColor} />
+<meta name="msapplication-TileColor" content={site.brand.themeColor} />
 
 <!-- Geo Meta Tags for Local SEO -->
 <meta name="geo.region" content="HK" />
@@ -84,19 +87,18 @@ const canonicalUrl = url.replace(/\/$/, ''); // Remove trailing slash
 )}
 
 <!-- Default Organization Structured Data -->
-<script type="application/ld+json">
-{
+<script type="application/ld+json" set:html={JSON.stringify({
   "@context": "https://schema.org",
   "@type": "Organization",
-  "name": "WDigital",
-  "alternateName": "WDigital Agency",
-  "url": "https://www.wdigital.tech",
-  "logo": "https://wdigital.s3.ap-southeast-1.amazonaws.com/images/W-Digital-logo.png",
-  "description": "AI-powered digital marketing agency specializing in performance marketing, business automation, and growth strategies in Hong Kong.",
+  "name": site.brand.name,
+  "alternateName": site.brand.legalName,
+  "url": site.brand.siteUrl,
+  "logo": site.brand.logo,
+  "description": site.seo.organizationDescription,
   "address": {
     "@type": "PostalAddress",
-    "addressLocality": "Hong Kong",
-    "addressCountry": "HK"
+    "addressLocality": site.contact.location,
+    "addressCountry": site.contact.country
   },
   "contactPoint": {
     "@type": "ContactPoint",
@@ -104,18 +106,13 @@ const canonicalUrl = url.replace(/\/$/, ''); // Remove trailing slash
     "availableLanguage": ["English", "Chinese"]
   },
   "sameAs": [
-    "https://www.linkedin.com/company/wdigital-hk",
-    "https://www.facebook.com/wdigital.hk"
+    site.social.linkedin,
+    site.social.facebook,
+    site.social.instagram
   ],
   "areaServed": {
     "@type": "Place",
-    "name": "Hong Kong"
+    "name": site.contact.location
   },
-  "serviceType": [
-    "Digital Marketing",
-    "AI Consultation", 
-    "Performance Marketing",
-    "Business Automation"
-  ]
-}
-</script>
+  "serviceType": site.seo.serviceTypes
+})} />
