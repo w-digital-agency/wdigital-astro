@@ -1,0 +1,28 @@
+---
+import { site } from '../data/site';
+
+const { tools } = site.home;
+---
+
+<section id="tools" class="bg-white px-6 py-24 md:py-32">
+  <div class="mx-auto max-w-4xl text-center">
+    <p class="mb-5 text-xs font-semibold tracking-[0.22em] text-muted">{tools.eyebrow}</p>
+    <h2 class="display-title text-4xl font-semibold leading-tight text-primary md:text-6xl">
+      <span class="block">{tools.title}</span>
+      <span class="block">{tools.titleAccent}</span>
+    </h2>
+    <p class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted">{tools.subtitle}</p>
+  </div>
+
+  <div class="mx-auto mt-16 grid max-w-6xl gap-8 md:grid-cols-2 lg:grid-cols-3">
+    {tools.items.map((tool) => (
+      <article class="rounded-[28px] border border-line bg-cream p-8">
+        <div class="flex h-20 w-20 items-center justify-center rounded-[22px] bg-white">
+          <img src={tool.icon.src} alt={tool.icon.alt} class="h-12 w-12 object-contain" />
+        </div>
+        <h3 class="mt-6 text-2xl font-semibold text-primary">{tool.name}</h3>
+        <p class="mt-2 text-muted">{tool.detail}</p>
+      </article>
+    ))}
+  </div>
+</section>

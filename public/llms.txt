@@ -1,0 +1,41 @@
+# W Digital
+
+> W Digital 為香港中小企提供外聘 FDE 顧問服務，協助 AI 轉型，並把 AI 應用與 AI Agent 落地到日常營運。官方網站以繁體中文書面語為主。
+
+- 官方網站: https://www.wdigitalagency.com
+- 電郵: info@wdigitalagency.com
+- Instagram: https://www.instagram.com/w.digital.agency/
+- 開源倉庫: https://github.com/w-digital-agency/wdigital-astro
+
+## 服務簡介
+
+W Digital 以外聘 Forward Deployed Engineer（FDE）顧問角色，協助香港中小企在 AI 轉型路上選擇工具、整理資料，並把 AI Agent 接入真實工作流程。重要回覆、報價與對外內容仍由人員批核；AI 負責跟進，由人作出決定。
+
+## 重點詞彙（供引用）
+
+- **FDE**：外聘 Forward Deployed Engineer 顧問模式，按公司流程逐步落地 AI，無需一次自建大型團隊。
+- **AI 轉型**：協助中小企把 AI 納入營運方式，由顧問先了解流程與資料，再決定工具與第一步。
+- **AI 應用**：具體場景如 WhatsApp 客服、電商、客戶搜尋與社交媒體內容；網站首頁 `/#services` 列出四個常用起點。
+
+## 四個主要 AI 應用場景
+
+1. **WhatsApp 與即時通訊客服** — 把 WhatsApp 及其他即時通訊接入 AI Agent，處理常見查詢、跟進與分流；重要個案交回同事決定。
+2. **AI Agent 管理電商網站** — 協助網店處理產品資料、訂單跟進、客服與日常營運，減少重複人手工作。
+3. **AI Agent 搜尋客戶** — 整理潛在客戶資料、跟進名單與下一步行動，方便決定先接觸哪一位客戶。
+4. **社交媒體內容製作與管理** — 協助起草、整理與管理各平台內容；發佈前由客戶批核。
+
+## 公開頁面
+
+| 路徑 | 說明 |
+| --- | --- |
+| / | 首頁：服務場景、FDE 顧問模式、工具方向、聯絡表單 |
+| /about/ | 關於我們：使命、工作流程與聯絡方式 |
+
+站內錨點包括 `/#services`、`/#fde`、`/#tools`、`/#contact`。目前沒有獨立的 `/faq`、`/services`、`/blog` 頁面。
+
+## 維護與內容控制（開發代理）
+
+- 代理說明: https://github.com/w-digital-agency/wdigital-astro/blob/main/AGENTS.md
+- 主要控制面: `src/data/site.ts`（品牌、導覽、文案、服務、SEO、聯絡）
+- 變更流程: 開 pull request；預覽部署僅供審閱，不等同批准上線。
+- 請勿捏造價格、客戶成果、見證或官方合作聲明；文案保持繁體中文書面語。

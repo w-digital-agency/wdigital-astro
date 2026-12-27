@@ -1,0 +1,38 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../data/site';
+---
+
+<Layout
+  title={`找不到頁面｜${site.brand.name}`}
+  description={site.seo.defaultDescription}
+  robots="noindex, nofollow"
+>
+  <Header />
+  <main class="flex min-h-[70vh] items-center justify-center bg-cream px-6 py-24">
+    <div class="max-w-lg text-center">
+      <p class="text-sm font-medium tracking-[0.18em] text-primary/60">404</p>
+      <h1 class="mt-4 text-3xl font-semibold text-primary md:text-4xl">找不到此頁面</h1>
+      <p class="mt-6 text-lg leading-relaxed text-primary/80">
+        你要求的網址不存在。請返回首頁或關於我們頁面繼續瀏覽。
+      </p>
+      <div class="mt-10 flex flex-wrap justify-center gap-4">
+        <a
+          href="/"
+          class="inline-flex items-center rounded-full bg-primary px-6 py-3 text-sm font-medium text-cream transition hover:bg-primary/90"
+        >
+          返回首頁
+        </a>
+        <a
+          href="/about"
+          class="inline-flex items-center rounded-full border border-primary/20 px-6 py-3 text-sm font-medium text-primary transition hover:border-primary/40"
+        >
+          關於我們
+        </a>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</Layout>

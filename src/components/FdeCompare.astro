@@ -1,0 +1,42 @@
+---
+import { site } from '../data/site';
+
+const { fde } = site.home;
+---
+
+<section id="fde" class="bg-white">
+  <div class="relative min-h-[34rem] overflow-hidden md:min-h-[42rem]">
+    <img src={fde.image.src} alt={fde.image.alt} class="absolute inset-0 h-full w-full object-cover" />
+    <div class="absolute inset-0 bg-gradient-to-r from-black/75 via-black/45 to-black/20"></div>
+    <div class="relative mx-auto flex min-h-[34rem] max-w-7xl flex-col justify-end px-6 py-16 md:min-h-[42rem] md:px-10 md:py-20">
+      <p class="mb-4 text-sm font-medium tracking-[0.18em] text-white/75">{fde.eyebrow}</p>
+      <h2 class="display-title max-w-3xl text-4xl font-semibold leading-tight text-white md:text-6xl">
+        <span class="block">{fde.storyTitle}</span>
+        <span class="block">{fde.storyTitleAccent}</span>
+      </h2>
+      <p class="mt-6 max-w-xl text-lg leading-relaxed text-white/85">{fde.subtitle}</p>
+      <a href="#contact" class="mt-8 inline-flex w-fit items-center rounded-full bg-gold px-6 py-3 font-semibold text-white hover:bg-accent">
+        預約諮詢
+        <span class="ml-2" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="bg-cream px-6 py-20">
+    <div class="mx-auto grid max-w-6xl gap-8 md:grid-cols-2">
+      {fde.columns.map((column, index) => (
+        <article class={`rounded-[28px] p-8 ${index === 1 ? 'bg-primary text-white' : 'bg-white text-primary'}`}>
+          <h3 class="display-title text-3xl font-semibold">{column.title}</h3>
+          <ul class="mt-8 space-y-4">
+            {column.points.map((point) => (
+              <li class="flex items-start gap-3">
+                <span class={`mt-2 h-2 w-2 rounded-full ${index === 1 ? 'bg-gold' : 'bg-primary'}`}></span>
+                <span class={index === 1 ? 'text-white/85' : 'text-muted'}>{point}</span>
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
