@@ -57,15 +57,15 @@ export const site = {
 
   seo: {
     defaultDescription:
-      'W Digital 為香港中小企提供外聘 FDE 顧問服務，協助 AI 轉營與把 WhatsApp 客服、電商、客戶搜尋與社交媒體等 AI 應用落地到日常營運。',
+      'W Digital 為香港中小企提供外聘 FDE 顧問服務，協助 AI 轉型與把 WhatsApp 客服、電商、客戶搜尋與社交媒體等 AI 應用落地到日常營運。',
     defaultKeywords:
-      'FDE, AI 轉營, AI 應用, 香港中小企 AI, AI Agent, FDE 顧問, WhatsApp 客服, 香港 AI 顧問',
+      'FDE, AI 轉型, AI 應用, 香港中小企 AI, AI Agent, FDE 顧問, WhatsApp 客服, 香港 AI 顧問',
     organizationDescription:
-      'W Digital 是香港中小企的 AI Agent FDE 顧問，以外聘方式協助企業規劃 AI 轉營，並把 AI 應用落地到日常營運。',
+      'W Digital 是香港中小企的 AI Agent FDE 顧問，以外聘方式協助企業規劃 AI 轉型，並把 AI 應用落地到日常營運。',
     serviceTypes: [
       'AI Agent 顧問',
       'FDE 外聘服務',
-      'AI 轉營顧問',
+      'AI 轉型顧問',
       'AI 應用落地',
       'WhatsApp 客服自動化',
       '電商 AI 管理',
@@ -77,15 +77,15 @@ export const site = {
   home: {
     title: 'W Digital｜香港中小企 AI Agent FDE 顧問',
     description:
-      '專為香港中小企而設。W Digital 以外聘 FDE 顧問角色，協助 AI 轉營，並把 AI 應用落實於 WhatsApp 客服、電商網站、客戶搜尋與社交媒體內容。',
+      '專為香港中小企而設。W Digital 以外聘 FDE 顧問角色，協助 AI 轉型，並把 AI 應用落實於 WhatsApp 客服、電商網站、客戶搜尋與社交媒體內容。',
     keywords:
-      'FDE, AI 轉營, AI 應用, 香港中小企 AI Agent, FDE 顧問, WhatsApp AI 客服, 電商 AI',
+      'FDE, AI 轉型, AI 應用, 香港中小企 AI Agent, FDE 顧問, WhatsApp AI 客服, 電商 AI',
     structuredData: {
       '@context': 'https://schema.org',
       '@type': 'LocalBusiness',
       name: 'W Digital',
       description:
-        '香港中小企 AI Agent FDE 顧問，協助 AI 轉營，並把 AI 應用落地到客服、電商、客戶搜尋與內容營運。',
+        '香港中小企 AI Agent FDE 顧問，協助 AI 轉型，並把 AI 應用落地到客服、電商、客戶搜尋與內容營運。',
       url: 'https://www.wdigitalagency.com',
       email: 'info@wdigitalagency.com',
       address: {
@@ -103,7 +103,7 @@ export const site = {
       title: '把 AI Agent',
       titleAccent: '應用於你的業務。',
       subtitle:
-        'W Digital 以外聘顧問身份，協助香港中小企在 AI 轉營路上選擇工具、整理資料，並把 AI 助手接入日常營運。',
+        'W Digital 以外聘顧問身份，協助香港中小企在 AI 轉型路上選擇工具、整理資料，並把 AI 助手接入日常營運。',
       subtitleAccent: 'AI 負責跟進，由人作出決定。',
       image: {
         src: '/images/hero-harbour.jpg',
@@ -273,18 +273,18 @@ export const site = {
   about: {
     title: '關於我們｜W Digital 香港中小企 AI Agent 顧問',
     description:
-      'W Digital 為香港中小企提供外聘 FDE 顧問服務，協助 AI 轉營、整理資料與選擇 AI Agent，並把 AI 應用落地到日常營運。',
-    keywords: 'FDE, AI 轉營, AI 應用, W Digital, 香港 AI 顧問, 中小企 FDE, AI Agent 落地',
+      'W Digital 為香港中小企提供外聘 FDE 顧問服務，協助 AI 轉型、整理資料與選擇 AI Agent，並把 AI 應用落地到日常營運。',
+    keywords: 'FDE, AI 轉型, AI 應用, W Digital, 香港 AI 顧問, 中小企 FDE, AI Agent 落地',
     structuredData: {
       '@context': 'https://schema.org',
       '@type': 'AboutPage',
       name: '關於 W Digital',
       description:
-        'W Digital 是香港中小企的 AI Agent FDE 顧問，協助 AI 轉營與 AI 應用落地。',
+        'W Digital 是香港中小企的 AI Agent FDE 顧問，協助 AI 轉型與 AI 應用落地。',
       mainEntity: {
         '@type': 'Organization',
         name: 'W Digital',
-        knowsAbout: ['FDE', 'AI 轉營', 'AI 應用', 'AI Agent', '中小企 AI 落地', '資料準備'],
+        knowsAbout: ['FDE', 'AI 轉型', 'AI 應用', 'AI Agent', '中小企 AI 落地', '資料準備'],
       },
     },
     hero: {
@@ -300,7 +300,7 @@ export const site = {
     },
     mission: {
       title: '我們的工作',
-      body: '許多中小企已經聽過 AI，但尚未具備完整的企業級 Agent，內部資料亦未準備完成。我們的角色是顧問與外聘 FDE：協助規劃 AI 轉營，先了解流程，再整理資料，然後把合適的 AI 應用與工具引入公司。',
+      body: '許多中小企已經聽過 AI，但尚未具備完整的企業級 Agent，內部資料亦未準備完成。我們的角色是顧問與外聘 FDE：協助規劃 AI 轉型，先了解流程，再整理資料，然後把合適的 AI 應用與工具引入公司。',
       points: ['AI 負責跟進，由人作出決定', '由一個場景開始', '按公司情況選擇工具'],
       image: {
         src: '/images/consult.jpg',
