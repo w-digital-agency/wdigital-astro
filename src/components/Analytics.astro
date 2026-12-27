@@ -1,86 +1,64 @@
 ---
-// Replace 'GA_MEASUREMENT_ID' with your actual Google Analytics 4 Measurement ID
-// Example: 'G-XXXXXXXXXX'
-const GA_MEASUREMENT_ID = 'G-F3P521BE2K'; // TODO: Replace with actual GA4 ID
+import { site } from '../data/site';
 
-// Only load analytics in production
+const gaMeasurementId = site.analytics.gaMeasurementId;
+const gtmContainerId = site.analytics.gtmContainerId;
 const isProduction = import.meta.env.PROD || false;
 ---
 
-{isProduction && GA_MEASUREMENT_ID && (
+{isProduction && gaMeasurementId && (
   <>
-    <!-- Google tag (gtag.js) -->
-    <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}></script>
-    <script>
+    <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`}></script>
+    <script is:inline define:vars={{ gaMeasurementId }}>
       window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', GA_MEASUREMENT_ID, {
+      window.gtag = function gtag() {
+        window.dataLayer.push(arguments);
+      };
+      window.gtag('js', new Date());
+      window.gtag('config', gaMeasurementId, {
         page_title: document.title,
         page_location: window.location.href,
       });
 
-      // Custom event tracking functions
-      window.trackEvent = function(eventName, parameters = {}) {
-        gtag('event', eventName, parameters);
+      window.trackEvent = function (eventName, parameters) {
+        window.gtag('event', eventName, parameters || {});
       };
 
-      // Track common interactions
-      window.trackContactForm = function() {
-        gtag('event', 'contact_form_submit', {
+      window.trackContactForm = function () {
+        window.gtag('event', 'contact_form_submit', {
           event_category: 'engagement',
-          event_label: 'contact_form'
+          event_label: 'contact_form',
         });
       };
 
-      window.trackServiceView = function(serviceName) {
-        gtag('event', 'service_view', {
+      window.trackServiceView = function (serviceName) {
+        window.gtag('event', 'service_view', {
           event_category: 'engagement',
-          event_label: serviceName
+          event_label: serviceName,
         });
       };
 
-      window.trackDownload = function(fileName) {
-        gtag('event', 'file_download', {
+      window.trackDownload = function (fileName) {
+        window.gtag('event', 'file_download', {
           event_category: 'engagement',
-          event_label: fileName
+          event_label: fileName,
         });
       };
     </script>
   </>
 )}
 
-<!-- Google Tag Manager (Alternative) - Uncomment if using GTM instead of GA4 directly -->
-{isProduction && (
-  <>
-    <script>
-      (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-      new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-      'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-      })(window,document,'script','dataLayer','GTM-P2LHMBN');
-    </script>
-  </>
+{isProduction && gtmContainerId && (
+  <script is:inline define:vars={{ gtmContainerId }}>
+    (function (w, d, s, l, i) {
+      w[l] = w[l] || [];
+      w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+      var f = d.getElementsByTagName(s)[0],
+        j = d.createElement(s),
+        dl = l != 'dataLayer' ? '&l=' + l : '';
+      j.async = true;
+      j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+      f.parentNode.insertBefore(j, f);
+    })(window, document, 'script', 'dataLayer', gtmContainerId);
+  </script>
 )}
-
-<!-- TODO: Instructions for setup -->
-<!-- 
-To complete Google Analytics setup:
-
-1. Create a Google Analytics 4 property at https://analytics.google.com
-2. Get your Measurement ID (starts with 'G-')
-3. Replace 'GA_MEASUREMENT_ID' above with your actual ID
-4. The analytics will only load in production builds
-
-Custom Event Tracking:
-- Use window.trackEvent('event_name', {parameters}) for custom events
-- Use window.trackContactForm() when contact forms are submitted
-- Use window.trackServiceView('service_name') when services are viewed
-- Use window.trackDownload('file_name') when files are downloaded
-
-For Google Tag Manager (alternative):
-1. Create a GTM container at https://tagmanager.google.com
-2. Replace 'GTM-XXXXXXX' with your actual Container ID
-3. Add the noscript fallback to your body tag
-4. Uncomment the GTM code above and comment out the GA4 code
--->

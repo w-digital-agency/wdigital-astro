@@ -30,6 +30,11 @@ export const site = {
     formAction: 'https://formspree.io/f/mvgpjneq',
   },
 
+  analytics: {
+    gaMeasurementId: 'G-F3P521BE2K',
+    gtmContainerId: 'GTM-P2LHMBN',
+  },
+
   social: {
     linkedin: 'https://www.linkedin.com/company/wdigital-hk',
     facebook: 'https://www.facebook.com/wdigital.hk',

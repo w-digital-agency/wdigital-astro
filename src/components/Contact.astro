@@ -142,7 +142,7 @@ const { contact } = site.home;
   </div>
 </section>
 
-<script define:vars={{ formAction: site.contact.formAction }}>
+<script define:vars={{ formAction: site.contact.formAction, gaMeasurementId: site.analytics.gaMeasurementId }}>
   // Google Analytics event tracking for contact form
   document.addEventListener('DOMContentLoaded', function() {
     const contactForm = document.querySelector(`form[action="${formAction}"]`);
@@ -182,7 +182,7 @@ const { contact } = site.home;
         // Optional: Track form completion funnel
         if (typeof window.gtag === 'function') {
           window.gtag('event', 'conversion', {
-            'send_to': 'G-F3P521BE2K/contact_form_submit'
+            'send_to': gaMeasurementId + '/contact_form_submit'
           });
         }
         
