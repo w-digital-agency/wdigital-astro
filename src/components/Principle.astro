@@ -1,0 +1,17 @@
+---
+import { site } from '../data/site';
+
+const { principle } = site.home;
+---
+
+<section class="bg-white px-6 py-16 md:py-24">
+  <figure class="relative mx-auto min-h-[28rem] max-w-6xl overflow-hidden rounded-[32px] md:min-h-[34rem]">
+    <img src={principle.image.src} alt={principle.image.alt} class="absolute inset-0 h-full w-full object-cover" />
+    <div class="absolute inset-0 bg-black/45"></div>
+    <figcaption class="relative flex min-h-[28rem] flex-col justify-end p-8 text-white md:min-h-[34rem] md:p-12">
+      <p class="display-title max-w-3xl text-4xl font-semibold leading-tight md:text-6xl">「{principle.quote}」</p>
+      <p class="mt-6 text-lg font-medium">{principle.label}</p>
+      <p class="mt-2 max-w-xl text-white/80">{principle.detail}</p>
+    </figcaption>
+  </figure>
+</section>

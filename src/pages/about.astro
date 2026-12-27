@@ -16,32 +16,35 @@ const { about } = site;
 >
   <Header />
   <main>
-    <section class="pt-32 pb-16 bg-cream paper-grid">
-      <div class="container mx-auto px-6">
-        <div class="max-w-4xl mx-auto text-center">
-          <div class="inline-flex items-center px-4 py-2 bg-gold text-white rounded-full text-sm font-medium mb-8">
-            {about.hero.eyebrow}
-          </div>
-          <h1 class="text-5xl md:text-6xl font-bold text-primary mb-8 leading-tight">
-            <span class="block">{about.hero.title}</span>
-            <span class="block text-gold">{about.hero.titleAccent}</span>
-          </h1>
-          <p class="text-xl md:text-2xl text-muted mb-12 max-w-3xl mx-auto leading-relaxed">
-            {about.hero.subtitle}
-          </p>
-        </div>
+    <section class="relative min-h-[80vh] overflow-hidden bg-primary">
+      <img
+        src={about.hero.image.src}
+        alt={about.hero.image.alt}
+        class="absolute inset-0 h-full w-full object-cover"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/35 to-black/25"></div>
+      <div class="relative mx-auto flex min-h-[80vh] max-w-7xl flex-col justify-end px-6 pb-16 pt-32 md:px-10">
+        <p class="mb-6 text-sm font-medium tracking-[0.18em] text-white/80">{about.hero.eyebrow}</p>
+        <h1 class="display-title max-w-4xl text-4xl font-semibold leading-[1.08] text-white sm:text-5xl md:text-7xl">
+          <span class="block">{about.hero.title}</span>
+          <span class="block">{about.hero.titleAccent}</span>
+        </h1>
+        <p class="mt-8 max-w-xl text-lg leading-relaxed text-white/85 md:text-xl">
+          <span class="block">{about.hero.subtitle}</span>
+          <span class="block">{about.hero.subtitleAccent}</span>
+        </p>
       </div>
     </section>
 
-    <section class="py-20 bg-white">
-      <div class="container mx-auto px-6">
-        <div class="max-w-3xl mx-auto">
-          <h2 class="text-4xl font-bold text-primary mb-8">{about.mission.title}</h2>
-          <p class="text-lg text-muted mb-8 leading-relaxed">{about.mission.body}</p>
-          <div class="space-y-4">
+    <section class="bg-cream px-6 py-24">
+      <div class="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2">
+        <div>
+          <h2 class="display-title text-4xl font-semibold text-primary md:text-5xl">{about.mission.title}</h2>
+          <p class="mt-6 text-lg leading-relaxed text-muted">{about.mission.body}</p>
+          <div class="mt-8 space-y-4">
             {about.mission.points.map((point) => (
               <div class="flex items-center">
-                <span class="w-2 h-2 rounded-full bg-gold mr-3"></span>
+                <span class="mr-3 h-2 w-2 rounded-full bg-gold"></span>
                 <span class="text-primary">{point}</span>
               </div>
             ))}
@@ -50,50 +53,43 @@ const { about } = site;
         <img
           src={about.mission.image.src}
           alt={about.mission.image.alt}
-          class="mt-12 w-full h-[28rem] object-cover object-center rounded-[28px]"
+          class="h-[28rem] w-full rounded-[28px] object-cover object-center"
         />
       </div>
     </section>
 
-    <section class="py-20 bg-cream">
-      <div class="container mx-auto px-6">
-        <div class="max-w-6xl mx-auto">
-          <div class="text-center mb-16">
-            <h2 class="text-4xl font-bold text-primary mb-6">{about.statsIntro.title}</h2>
-            <p class="text-xl text-muted max-w-3xl mx-auto">{about.statsIntro.subtitle}</p>
-          </div>
-          <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {about.stats.map((stat) => (
-              <div class="text-center bg-white rounded-[24px] border border-line p-6">
-                <p class="text-2xl font-bold text-gold mb-3">{stat.value}</p>
-                <h3 class="text-xl font-semibold text-primary mb-3">{stat.label}</h3>
-                <p class="text-muted">{stat.detail}</p>
-              </div>
-            ))}
-          </div>
-        </div>
+    <section class="bg-white px-6 py-24">
+      <div class="mx-auto max-w-4xl text-center">
+        <h2 class="display-title text-4xl font-semibold text-primary md:text-5xl">{about.statsIntro.title}</h2>
+        <p class="mx-auto mt-5 max-w-2xl text-lg text-muted">{about.statsIntro.subtitle}</p>
+      </div>
+      <div class="mx-auto mt-16 grid max-w-6xl gap-10 md:grid-cols-2 lg:grid-cols-4">
+        {about.stats.map((stat) => (
+          <article class="text-center">
+            <p class="display-title text-5xl font-semibold text-primary">{stat.value}</p>
+            <h3 class="mt-4 text-xl font-semibold text-primary">{stat.label}</h3>
+            <p class="mt-2 text-muted">{stat.detail}</p>
+          </article>
+        ))}
       </div>
     </section>
 
-    <section class="py-20 bg-white">
-      <div class="container mx-auto px-6">
-        <div class="max-w-6xl mx-auto">
-          <div class="text-center mb-16">
-            <h2 class="text-4xl font-bold text-primary mb-6">{about.partnersIntro.title}</h2>
-            <p class="text-xl text-muted max-w-3xl mx-auto">{about.partnersIntro.subtitle}</p>
-          </div>
-          <h3 class="text-2xl font-semibold text-primary mb-8 text-center">{about.partnersIntro.techTitle}</h3>
-          <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
-            {about.techPartners.map((partner) => (
-              <div class="p-6 rounded-[24px] border border-line bg-cream/50">
-                <h4 class="text-xl font-semibold text-primary mb-3">{partner.name}</h4>
-                <p class="text-muted">{partner.description}</p>
-              </div>
-            ))}
-          </div>
-          <p class="text-center text-muted">{about.partnersIntro.localNote}</p>
-        </div>
+    <section class="bg-cream px-6 py-24">
+      <div class="mx-auto max-w-4xl text-center">
+        <h2 class="display-title text-4xl font-semibold text-primary md:text-5xl">{about.partnersIntro.title}</h2>
+        <p class="mx-auto mt-5 max-w-2xl text-lg text-muted">{about.partnersIntro.subtitle}</p>
       </div>
+      <h3 class="mx-auto mt-16 max-w-6xl text-center text-2xl font-semibold text-primary">{about.partnersIntro.techTitle}</h3>
+      <div class="mx-auto mt-10 grid max-w-6xl gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {about.techPartners.map((partner) => (
+          <article class="rounded-[24px] bg-white p-6">
+            <img src={partner.icon.src} alt={partner.icon.alt} class="mb-4 h-10 w-10 object-contain" />
+            <h4 class="text-xl font-semibold text-primary">{partner.name}</h4>
+            <p class="mt-3 text-muted">{partner.description}</p>
+          </article>
+        ))}
+      </div>
+      <p class="mt-12 text-center text-muted">{about.partnersIntro.localNote}</p>
     </section>
 
     <Contact />

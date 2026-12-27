@@ -4,7 +4,7 @@ The owner approved a Traditional Chinese website for the Hong Kong SME market.
 
 ## Current approved direction
 
-- Language: Traditional Chinese, Hong Kong written style
+- Language: Traditional Chinese written style (書面語), not colloquial Cantonese
 - Audience: Hong Kong SMEs
 - Offer: external FDE / AI Agent consultant
 - Lead services, in this order:
@@ -16,7 +16,7 @@ The owner approved a Traditional Chinese website for the Hong Kong SME market.
 - Digital marketing is no longer the main offer
 - Instagram tone and colour reference: https://www.instagram.com/w.digital.agency/
   - Cream background, black headlines, gold labels
-  - Friendly written Cantonese
+  - Written Chinese for the website
   - Line used on social: AI 做跟進，人做決定
 
 ## Still not approved

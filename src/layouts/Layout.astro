@@ -28,7 +28,7 @@ const {
     <link rel="icon" type="image/png" href={site.brand.favicon} />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700;800&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet">
 
     <SEO
       title={title}
@@ -50,10 +50,8 @@ const {
     scroll-behavior: smooth;
   }
 
-  .paper-grid {
-    background-image:
-      linear-gradient(rgba(180, 140, 40, 0.05) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(180, 140, 40, 0.05) 1px, transparent 1px);
-    background-size: 28px 28px;
+  .display-title {
+    font-family: 'Noto Serif TC', 'Noto Sans TC', serif;
+    letter-spacing: -0.03em;
   }
 </style>
