@@ -1,0 +1,8 @@
+# Canonical sitemap entry point (hosts that map unknown paths to index.html otherwise serve HTML for /sitemap.xml)
+/sitemap.xml /sitemap-index.xml 301
+
+# Common non-existent marketing paths should not return the homepage with HTTP 200
+/faq /404.html 404
+/services /404.html 404
+/blog /404.html 404
+/blog/* /404.html 404

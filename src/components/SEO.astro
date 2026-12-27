@@ -12,6 +12,7 @@ export interface Props {
   publishedTime?: string;
   modifiedTime?: string;
   structuredData?: object;
+  robots?: string;
 }
 
 const {
@@ -19,16 +20,20 @@ const {
   description,
   keywords = site.seo.defaultKeywords,
   image = site.brand.ogImage,
-  url = Astro.url.href,
+  url,
   type = "website",
   author = site.brand.legalName,
   publishedTime,
   modifiedTime,
-  structuredData
+  structuredData,
+  robots = 'index, follow',
 } = Astro.props;
 
 const siteName = `${site.brand.name} - ${site.brand.tagline}`;
-const canonicalUrl = url.replace(/\/$/, ''); // Remove trailing slash
+const siteOrigin = site.brand.siteUrl.replace(/\/$/, '');
+const requestPath = Astro.url.pathname.replace(/\/$/, '');
+const defaultCanonicalUrl = requestPath ? `${siteOrigin}${requestPath}` : siteOrigin;
+const canonicalUrl = (url ?? defaultCanonicalUrl).replace(/\/$/, '');
 ---
 
 <!-- Primary Meta Tags -->
@@ -37,7 +42,7 @@ const canonicalUrl = url.replace(/\/$/, ''); // Remove trailing slash
 <meta name="description" content={description} />
 <meta name="keywords" content={keywords} />
 <meta name="author" content={author} />
-<meta name="robots" content="index, follow" />
+<meta name="robots" content={robots} />
 <meta name="language" content="zh-HK" />
 <meta name="generator" content={Astro.generator} />
 
