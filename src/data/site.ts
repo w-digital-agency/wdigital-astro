@@ -181,6 +181,14 @@ export const site = {
       titleAccent: '選擇合適的 AI Agent',
       subtitle:
         '在諮詢過程中，我們會逐步把合適的企業化工具引入你公司內部。以下是我們會一同評估的方向。',
+      image: {
+        src: '/images/tools-harbour.jpg',
+        alt: '維港夜景與港島天際線',
+      },
+      video: {
+        src: '/videos/tools-harbour.mp4',
+        type: 'video/mp4',
+      },
       items: [
         {
           name: 'Grok Bot',

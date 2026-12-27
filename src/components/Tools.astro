@@ -4,19 +4,38 @@ import { site } from '../data/site';
 const { tools } = site.home;
 ---
 
-<section id="tools" class="bg-white px-6 py-24 md:py-32">
-  <div class="mx-auto max-w-4xl text-center">
-    <p class="mb-5 text-xs font-semibold tracking-[0.22em] text-muted">{tools.eyebrow}</p>
-    <h2 class="display-title text-4xl font-semibold leading-tight text-primary md:text-6xl">
+<section id="tools" class="relative overflow-hidden bg-primary px-6 py-24 md:py-32">
+  <img
+    src={tools.image.src}
+    alt=""
+    class="absolute inset-0 h-full w-full object-cover"
+  />
+  <video
+    id="tools-video"
+    class="absolute inset-0 h-full w-full object-cover"
+    muted
+    loop
+    playsinline
+    preload="none"
+    poster={tools.image.src}
+    aria-hidden="true"
+  >
+    <source src={tools.video.src} type={tools.video.type} />
+  </video>
+  <div class="absolute inset-0 bg-black/60"></div>
+
+  <div class="relative mx-auto max-w-4xl text-center">
+    <p class="mb-5 text-xs font-semibold tracking-[0.22em] text-white/70">{tools.eyebrow}</p>
+    <h2 class="display-title text-4xl font-semibold leading-tight text-white md:text-6xl">
       <span class="block">{tools.title}</span>
       <span class="block">{tools.titleAccent}</span>
     </h2>
-    <p class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted">{tools.subtitle}</p>
+    <p class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-white/80">{tools.subtitle}</p>
   </div>
 
-  <div class="mx-auto mt-16 grid max-w-6xl gap-8 md:grid-cols-2 lg:grid-cols-3">
+  <div class="relative mx-auto mt-16 grid max-w-6xl gap-8 md:grid-cols-2 lg:grid-cols-3">
     {tools.items.map((tool) => (
-      <article class="rounded-[28px] border border-line bg-cream p-8">
+      <article class="rounded-[28px] border border-white/15 bg-cream/95 p-8 shadow-lg backdrop-blur-sm">
         <div class="flex h-20 w-20 items-center justify-center rounded-[22px] bg-white">
           <img src={tool.icon.src} alt={tool.icon.alt} class="h-12 w-12 object-contain" />
         </div>
@@ -26,3 +45,47 @@ const { tools } = site.home;
     ))}
   </div>
 </section>
+
+<script>
+  const section = document.getElementById('tools');
+  const video = document.getElementById('tools-video');
+  if (section && video) {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    const playIfAllowed = () => {
+      if (reduceMotion.matches) {
+        video.pause();
+        video.classList.add('hidden');
+        return;
+      }
+      video.classList.remove('hidden');
+      video.play().catch(function () {
+        video.classList.add('hidden');
+      });
+    };
+
+    const observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            playIfAllowed();
+          } else {
+            video.pause();
+          }
+        });
+      },
+      { threshold: 0.2 },
+    );
+
+    observer.observe(section);
+    reduceMotion.addEventListener('change', playIfAllowed);
+  }
+</script>
+
+<style>
+  @media (prefers-reduced-motion: reduce) {
+    #tools-video {
+      display: none;
+    }
+  }
+</style>
