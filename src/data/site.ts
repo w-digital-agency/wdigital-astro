@@ -182,11 +182,11 @@ export const site = {
       subtitle:
         '在諮詢過程中，我們會逐步把合適的企業化工具引入你公司內部。以下是我們會一同評估的方向。',
       image: {
-        src: '/images/tools-harbour.jpg',
-        alt: '維港夜景與港島天際線',
+        src: '/images/tools-grid.jpg',
+        alt: '深色格線背景',
       },
       video: {
-        src: '/videos/tools-harbour.mp4',
+        src: '/videos/tools-grid.mp4',
         type: 'video/mp4',
       },
       items: [

@@ -22,7 +22,7 @@ const { tools } = site.home;
   >
     <source src={tools.video.src} type={tools.video.type} />
   </video>
-  <div class="absolute inset-0 bg-black/60"></div>
+  <div class="absolute inset-0 bg-black/25"></div>
 
   <div class="relative mx-auto max-w-4xl text-center">
     <p class="mb-5 text-xs font-semibold tracking-[0.22em] text-white/70">{tools.eyebrow}</p>
@@ -74,7 +74,7 @@ const { tools } = site.home;
           }
         });
       },
-      { threshold: 0.2 },
+      { threshold: 0 },
     );
 
     observer.observe(section);
